@@ -32,6 +32,11 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   metadataBase: new URL('https://promad.design'),
+  // './' resolves against each page's own path, so every page gets a
+  // self-referencing canonical on the apex domain. Pages can override it.
+  alternates: {
+    canonical: './',
+  },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
