@@ -1,9 +1,4 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp, getApps } from "firebase/app"
-import { getAuth } from "firebase/auth"
-import { getFirestore } from "firebase/firestore"
-import { getStorage } from "firebase/storage"
-import { Analytics, getAnalytics, isSupported } from "firebase/analytics"
+import type { Analytics } from "firebase/analytics"
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -16,19 +11,32 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 }
 
-// Initialize Firebase
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0]
+// Only Firebase Analytics is used on the site (Auth, Firestore and Storage
+// were initialized but never read), so only firebase/app and
+// firebase/analytics are loaded, and only once startAnalytics() is called
+// after the page has loaded. Events logged before that wait for it.
+let resolveStart: () => void = () => {}
+const started = new Promise<void>((resolve) => {
+  resolveStart = resolve
+})
 
-// Initialize Firebase services
-const auth = getAuth(app)
-const db = getFirestore(app)
-const storage = getStorage(app)
+let analyticsPromise: Promise<Analytics | null> | null = null
 
-// Initialize Analytics and catch if not supported (e.g. in SSR)
-let analytics: Analytics | null = null
-if (typeof window !== "undefined") {
-  isSupported().then(yes => yes && (analytics = getAnalytics(app)))
+export function getFirebaseAnalytics(): Promise<Analytics | null> {
+  if (typeof window === "undefined") return Promise.resolve(null)
+  analyticsPromise ??= started
+    .then(async () => {
+      const [{ initializeApp, getApps }, { getAnalytics, isSupported }] =
+        await Promise.all([import("firebase/app"), import("firebase/analytics")])
+      if (!(await isSupported())) return null
+      const app = getApps()[0] ?? initializeApp(firebaseConfig)
+      return getAnalytics(app)
+    })
+    .catch(() => null)
+  return analyticsPromise
 }
 
-export { app, auth, db, storage, analytics } 
-
+export function startAnalytics() {
+  resolveStart()
+  void getFirebaseAnalytics()
+}
