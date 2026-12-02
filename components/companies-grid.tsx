@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState, type MouseEvent } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { useTheme } from "next-themes"
 import { Card} from "@/components/ui/card"
 import {
@@ -11,10 +12,9 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/components/ui/sheet"
 import { ProjectDisplay } from "@/components/project-display"
-import { XIcon } from "@phosphor-icons/react/dist/ssr"
+import { ArrowRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr"
 import { sendAnalyticsEvent } from "@/lib/analytics"
 import type { Company } from "@/lib/portfolio"
 
@@ -23,7 +23,10 @@ interface CompaniesGridProps {
 }
 
 export function CompaniesGrid({ companies }: CompaniesGridProps) {
-  const [selectedCompany, setSelectedCompany] = useState<Company | null>(null)
+  // Each card is a real link to /companies/[slug], so crawlers and new-tab
+  // clicks reach the company page; a plain click opens the sheet instead.
+  const [openSlug, setOpenSlug] = useState<string | null>(null)
+  const cardLinks = useRef<Record<string, HTMLAnchorElement | null>>({})
   const { resolvedTheme } = useTheme()
   const logoFor = (logo: Company['logo']) => {
     if (!logo) return null
@@ -90,8 +93,7 @@ export function CompaniesGrid({ companies }: CompaniesGridProps) {
                 group cursor-pointer transform transition-all duration-300
                 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98]
                 relative overflow-hidden bg-card rounded-tr-0 rounded-br-3xl rounded-tl-3xl rounded-tl-0
-                md:aspect-auto
-                ${gridClass}
+                h-full w-full
               `;
 
               const targetCompanies = new Set(['Microsoft', '1mg', 'goStops', 'The Manufacturing Project', 'myAIcademy', 'Proffy'])
@@ -100,15 +102,30 @@ export function CompaniesGrid({ companies }: CompaniesGridProps) {
               const objectTopRightIndices = new Set([1, 2, 3, 4, 7, 8])
               const imagePositionClass = objectTopRightIndices.has(index) ? 'object-cover object-right-top' : 'object-cover'
 
+              const openSheet = (event: MouseEvent<HTMLAnchorElement>) => {
+                const opensElsewhere = event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+                if (opensElsewhere) return
+                event.preventDefault()
+                sendAnalyticsEvent('company_card_click', {
+                  company_name: company.name,
+                  company_index: index
+                })
+                setOpenSlug(company.slug)
+              }
+
               return (
-                <Sheet key={company.slug}>
-                  <SheetTrigger asChild onClick={() => {
-                    sendAnalyticsEvent('company_card_click', {
-                      company_name: company.name,
-                      company_index: index
-                    })
-                    setSelectedCompany(company)
-                  }}>
+                <Sheet
+                  key={company.slug}
+                  open={openSlug === company.slug}
+                  onOpenChange={(open) => setOpenSlug(open ? company.slug : null)}
+                >
+                  <Link
+                    href={`/companies/${company.slug}`}
+                    onClick={openSheet}
+                    ref={(el) => { cardLinks.current[company.slug] = el }}
+                    aria-haspopup="dialog"
+                    className={`block rounded-tl-3xl rounded-br-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:aspect-auto ${gridClass}`}
+                  >
                     <Card className={cardStyles}>
                       <div className={isTargetCompany ? "absolute inset-0 bg-muted overflow-hidden" : "relative w-full h-full bg-muted overflow-hidden"}>
                         {company.thumbnail && (
@@ -116,6 +133,10 @@ export function CompaniesGrid({ companies }: CompaniesGridProps) {
                             src={company.thumbnail}
                             alt={`${company.name} thumbnail`}
                             fill
+                            // Rendered width per breakpoint, with headroom for object-cover cropping tall cards
+                            sizes={gridClass.includes('lg:col-span-4')
+                              ? '(min-width: 1024px) 40vw, (min-width: 768px) 60vw, 100vw'
+                              : '(min-width: 1024px) 25vw, 50vw'}
                             className={`${imagePositionClass} transition-transform duration-300 group-hover:scale-110`}
                           />
                         )}
@@ -127,8 +148,14 @@ export function CompaniesGrid({ companies }: CompaniesGridProps) {
                         </div>
                       </div>
                     </Card>
-                  </SheetTrigger>
-                  <SheetContent className="overflow-y-auto w-[95vw] sm:w-[90vw] max-w-[1200px] sm:max-w-[1200px] p-0">
+                  </Link>
+                  <SheetContent
+                    className="overflow-y-auto w-[95vw] sm:w-[90vw] max-w-[1200px] sm:max-w-[1200px] p-0"
+                    onCloseAutoFocus={(event) => {
+                      event.preventDefault()
+                      cardLinks.current[company.slug]?.focus()
+                    }}
+                  >
                     <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
                       <SheetHeader className="p-6 flex items-center gap-2">
                         {logoFor(company.logo) && (
@@ -145,6 +172,13 @@ export function CompaniesGrid({ companies }: CompaniesGridProps) {
                             {company.name}
                           </SheetTitle>
                           <SheetDescription>{company.description}</SheetDescription>
+                          <Link
+                            href={`/companies/${company.slug}`}
+                            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                          >
+                            View the full case study
+                            <ArrowRightIcon className="h-4 w-4" />
+                          </Link>
                           <SheetClose 
                             className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary"
                           >
@@ -166,6 +200,16 @@ export function CompaniesGrid({ companies }: CompaniesGridProps) {
               );
             })}
           </div>
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-base font-medium transition-colors hover:bg-foreground hover:text-background"
+          >
+            See all work
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { Manrope, Playfair_Display, Space_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { GoogleAnalytics } from '@/components/google-analytics'
 import { SiteLoader } from '@/components/site-loader'
+import { StructuredData } from '@/components/structured-data'
 
 const manrope = Manrope({ 
   subsets: ['latin'],
@@ -21,21 +22,31 @@ const spaceMono = Space_Mono({
   weight: ['400', '700'],
 })
 
+const siteTitle = 'Promad Design Studio | Product, Brand & Web Design in Gurugram'
+const siteDescription =
+  'Promad is a remote-first design and development studio in Gurugram, India. We design and build SaaS products, brands, websites, motion and data stories.'
+
 export const metadata: Metadata = {
-  title: 'Promad by Suprabho | Product Design & Creative Technologist Collective Portfolio',
-  description: 'A showcase of creative design work and development projects',
+  title: {
+    default: siteTitle,
+    template: '%s | Promad Design Studio',
+  },
+  description: siteDescription,
   metadataBase: new URL('https://promad.design'),
+  // './' resolves against each page's own path, so every page gets a
+  // self-referencing canonical on the apex domain. Pages can override it.
+  alternates: {
+    canonical: './',
+  },
   openGraph: {
-    title: 'Promad by Suprabho | Product Design & Creative Technologist',
-    description: 'A showcase of creative design work and development projects',
+    title: siteTitle,
+    description: siteDescription,
     url: 'https://promad.design',
-    siteName: 'Promad Design',
+    siteName: 'Promad Design Studio',
     images: [
       {
         url: '/images/hero-bg.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Promad Design Portfolio',
+        alt: 'Promad Design Studio',
       },
     ],
     locale: 'en_US',
@@ -43,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Promad by Suprabho | Product Design & Creative Technologist',
-    description: 'A showcase of creative design work and development projects',
+    title: siteTitle,
+    description: siteDescription,
     images: ['/images/hero-bg.webp'],
     creator: '@suprabho',
   },
@@ -68,6 +79,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${playfair.variable} ${spaceMono.variable}`}>
       <body>
+        <StructuredData />
         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID ?? ""} />
         <ThemeProvider
           attribute="class"

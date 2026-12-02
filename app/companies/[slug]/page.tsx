@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from '@phosphor-icons/react/dist/ssr'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
 
@@ -27,14 +28,19 @@ export async function generateMetadata({
 
   if (!company) {
     return {
-      title: 'Company Not Found | Promad Design',
+      title: 'Company Not Found',
     }
   }
 
-  return {
-    title: `${company.name} | Promad Design`,
-    description: company.description || `Explore our work with ${company.name}`,
-  }
+  return pageMetadata({
+    title: `${company.name} Case Studies`,
+    description: company.description
+      ? `${company.description.replace(/\.$/, "")}. Case studies from Promad Design Studio's work with ${company.name}.`
+      : `Case studies from Promad Design Studio's work with ${company.name}.`,
+    path: `/companies/${slug}`,
+    image: company.thumbnail,
+    imageAlt: company.name,
+  })
 }
 
 export default async function CompanyPage({
@@ -60,6 +66,7 @@ export default async function CompanyPage({
               src={company.thumbnail}
               alt={`${company.name} banner`}
               fill
+              sizes="100vw"
               className="object-cover"
               priority
             />
@@ -131,6 +138,7 @@ export default async function CompanyPage({
                             src={project.thumbnail}
                             alt={`${project.name} thumbnail`}
                             fill
+                            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
                           />
                         )}

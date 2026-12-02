@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { ArrowLeft, ArrowSquareOut } from '@phosphor-icons/react/dist/ssr'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import type { CaseStudyDetails, SimpleDetails } from '@/types/project'
 
 export const dynamicParams = false
@@ -28,14 +29,25 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: 'Project Not Found | Promad Design',
+      title: 'Project Not Found',
     }
   }
 
-  return {
-    title: `${project.name} | Promad Design`,
-    description: project.description || `Explore our ${project.name} project`,
-  }
+  const name = project.name.trim()
+  const client = project.company.name
+  // Several clients have a "Design System" project, so lead with the client's name
+  const title = name.includes(client) ? name : `${client}: ${name}`
+  const summary = project.description?.trim().replace(/\.$/, '')
+
+  return pageMetadata({
+    title,
+    description: summary
+      ? `${summary}. A ${client} case study by Promad Design Studio.`
+      : `A ${client} case study by Promad Design Studio.`,
+    path: `/projects/${slug}`,
+    image: project.thumbnail,
+    imageAlt: title,
+  })
 }
 
 export default async function ProjectPage({
@@ -68,6 +80,7 @@ export default async function ProjectPage({
               src={project.thumbnail}
               alt={`${project.name} banner`}
               fill
+              sizes="100vw"
               className="object-cover"
               priority
             />
