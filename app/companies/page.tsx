@@ -40,6 +40,7 @@ export default function CompaniesPage() {
                         src={company.thumbnail}
                         alt={`${company.name} thumbnail`}
                         fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-110"
                       />
                     )}

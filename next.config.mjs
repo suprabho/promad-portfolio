@@ -7,7 +7,15 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    // Optimization is on: next/image serves resized WebP instead of the full-size source files.
+    // (AVIF is left off on purpose: it smears the film grain in the project thumbnails.)
+    // Hosts that next/image loads from directly (anything else must be local).
+    remotePatterns: [
+      // Motion page posters (Supabase Storage bucket, see app/motion/content.ts)
+      { protocol: 'https', hostname: 'grbrfpaznehikakupavx.supabase.co', pathname: '/storage/v1/object/public/**' },
+      // Aura app icon on /ai-playbook
+      { protocol: 'https', hostname: 'aura.promad.design' },
+    ],
   },
 }
 

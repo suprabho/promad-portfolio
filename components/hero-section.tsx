@@ -40,9 +40,8 @@ export function HeroSection() {
           alt="Hero background"
           fill
           className="object-cover"
+          sizes="100vw"
           priority
-          quality={100}
-          unoptimized={true}
         />
         {/* Overlay */}
         <div className="absolute inset-0" />
