@@ -4,12 +4,14 @@ import Image from 'next/image'
 import Header from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Card } from '@/components/ui/card'
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Companies | Promad Design',
-  description: 'Explore all the companies we have worked with and our contributions to their success.',
-}
+export const metadata = pageMetadata({
+  title: 'Companies We Have Worked With',
+  description:
+    'Case studies from Promad Design Studio with Merkle Science, Microsoft, ClearTax, Turing, 1mg, Kidzovo and more: product design, branding, motion and web.',
+  path: '/companies',
+})
 
 export default function CompaniesPage() {
   const companies = getCompanies()

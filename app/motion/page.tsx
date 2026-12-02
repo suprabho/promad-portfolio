@@ -11,18 +11,19 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const fraunces = Fraunces({ subsets: ["latin"], style: "italic", axes: ["opsz"], variable: "--font-fraunces" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" })
 
-const title = "Video & Motion | Promad Design"
+const pageTitle = "Video & Motion" // the root layout adds the brand suffix
+const title = `${pageTitle} | Promad Design Studio`
 const description =
   "Seven years of motion work from Promad Design Studio: product teasers and explainers, course and training video, UI micro-interactions, brand and social motion, and a live Rive mascot rig."
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle,
   description,
   openGraph: {
     title,
     description,
     url: "https://promad.design/motion",
-    siteName: "Promad Design",
+    siteName: "Promad Design Studio",
     images: [{ url: "/images/hero-bg.webp", width: 1200, height: 630, alt: "Promad Design Portfolio" }],
     locale: "en_US",
     type: "website",
