@@ -1,0 +1,29 @@
+{
+  "_comment": "Homepage 'Selected work' row. Each entry names a project by its slug (company name + project name, as on /projects/<slug>). Order here is order on the site. 'outcome' is the one line shown on the card; keep it to what the project's own entry in companies.json says. 'tags' is optional and defaults to the project's first two tags.",
+  "featured": [
+    {
+      "project": "kidzovo-website-design-and-development",
+      "outcome": "Rebuilt kidzovo.com from Webflow into a CMS-driven Next.js site that puts 50+ partner creators on indexable pages."
+    },
+    {
+      "project": "cleartax-maxitc",
+      "outcome": "An AI platform for input tax credit that delivers a 7% profit boost through automated reconciliation."
+    },
+    {
+      "project": "merkle-science-compass",
+      "outcome": "Revamped the blockchain analytics dashboard to handle the scale of Crypto.com."
+    },
+    {
+      "project": "turing-urbaneye-dashboard",
+      "outcome": "A landscape management system for NParks, the National Parks Board of Singapore."
+    },
+    {
+      "project": "kidzovo-branding-social-media-and-growth",
+      "outcome": "One brand across app stores, socials, paid ads, web and print, with seasonal refreshes produced in days."
+    },
+    {
+      "project": "merkle-science-tracker",
+      "outcome": "A visualization tool for law enforcement agencies to track and trace cryptocurrency transactions."
+    }
+  ]
+}
