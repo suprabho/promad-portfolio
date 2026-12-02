@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Revive The World × Promad — Motion Proposal & Rate Card",
+  title: { absolute: "Revive The World × Promad — Motion Proposal & Rate Card" },
   description: "A private motion proposal and rate card from Promad Design Studio.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: null,

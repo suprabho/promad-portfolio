@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import type { Metadata } from 'next'
 import './styles.css'
 
 const fadeUp = {

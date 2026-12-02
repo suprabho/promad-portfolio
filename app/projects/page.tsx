@@ -5,12 +5,14 @@ import Header from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Projects | Promad Design',
-  description: 'Browse all our projects and case studies across various companies and industries.',
-}
+export const metadata = pageMetadata({
+  title: 'Projects and Case Studies',
+  description:
+    'Product design, branding, motion and web case studies from Promad Design Studio, across fintech, crypto compliance, healthcare, IoT, edtech and SaaS.',
+  path: '/projects',
+})
 
 export default function ProjectsPage() {
   const projects = getProjects()
