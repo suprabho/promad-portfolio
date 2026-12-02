@@ -80,6 +80,7 @@ export default async function ProjectPage({
               src={project.thumbnail}
               alt={`${project.name} banner`}
               fill
+              sizes="100vw"
               className="object-cover"
               priority
             />

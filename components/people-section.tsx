@@ -51,6 +51,7 @@ export function PeopleSection() {
                         src={person.image}
                         alt={person.name}
                         fill
+                        sizes="96px"
                         className="rounded-full object-cover"
                       />
                     </div>
@@ -99,6 +100,7 @@ export function PeopleSection() {
                         src={person.image}
                         alt={person.name}
                         fill
+                        sizes="96px"
                         className="rounded-full object-cover"
                       />
                     </div>
@@ -137,6 +139,7 @@ export function PeopleSection() {
                       src={person.image}
                       alt={person.name}
                       fill
+                      sizes="96px"
                       className="rounded-full object-cover"
                     />
                   </div>

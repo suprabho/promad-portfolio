@@ -133,6 +133,10 @@ export function CompaniesGrid({ companies }: CompaniesGridProps) {
                             src={company.thumbnail}
                             alt={`${company.name} thumbnail`}
                             fill
+                            // Rendered width per breakpoint, with headroom for object-cover cropping tall cards
+                            sizes={gridClass.includes('lg:col-span-4')
+                              ? '(min-width: 1024px) 40vw, (min-width: 768px) 60vw, 100vw'
+                              : '(min-width: 1024px) 25vw, 50vw'}
                             className={`${imagePositionClass} transition-transform duration-300 group-hover:scale-110`}
                           />
                         )}

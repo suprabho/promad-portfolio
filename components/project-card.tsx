@@ -35,6 +35,7 @@ export function ProjectCard({ project, isReversed = false }: ProjectCardProps) {
         src={project.thumbnail}
         alt={`${project.name} thumbnail`}
         fill
+        sizes="(min-width: 768px) 50vw, 100vw"
         className="object-cover"
       />
     </div>

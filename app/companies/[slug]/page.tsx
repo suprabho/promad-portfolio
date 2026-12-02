@@ -66,6 +66,7 @@ export default async function CompanyPage({
               src={company.thumbnail}
               alt={`${company.name} banner`}
               fill
+              sizes="100vw"
               className="object-cover"
               priority
             />
@@ -137,6 +138,7 @@ export default async function CompanyPage({
                             src={project.thumbnail}
                             alt={`${project.name} thumbnail`}
                             fill
+                            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
                           />
                         )}
