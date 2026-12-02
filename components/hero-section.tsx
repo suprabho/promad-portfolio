@@ -8,7 +8,8 @@ import { LogoText } from "@/components/logo-text"
 const SCENE_URL = "/spline/scene.splinecode"
 const POSTER_URL = "/spline/scene-poster.webp"
 // The 3D scene only runs where it sits beside the text (lg and up) and the
-// visitor hasn't asked for reduced motion. Everyone else keeps the poster.
+// visitor hasn't asked for reduced motion. Everyone else gets the poster,
+// animated with a CSS copy of the scene's loop unless they reduce motion.
 const SCENE_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)"
 
 export function HeroSection() {
@@ -141,7 +142,7 @@ export function HeroSection() {
                 aria-hidden="true"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className={`object-contain transition-opacity duration-700 ${sceneReady ? "lg:opacity-0" : ""}`}
+                className={`origin-[83.5%_20.8%] object-contain transition-opacity duration-700 ${sceneReady ? "lg:opacity-0" : "motion-safe:animate-hero-mark-breathe"}`}
               />
               <canvas
                 ref={canvasRef}
