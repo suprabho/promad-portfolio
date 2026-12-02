@@ -122,11 +122,33 @@ const config: Config = {
   				to: {
   					height: '0'
   				}
+  			},
+  			// Site loader (components/site-loader.tsx): the clip-path follows the
+  			// translate so each word rises out of its own baseline, without an
+  			// overflow-hidden wrapper that would break baseline alignment.
+  			'loader-rise': {
+  				from: {
+  					transform: 'translateY(100%)',
+  					clipPath: 'inset(-0.25em -0.1em 100% -0.1em)'
+  				},
+  				to: {
+  					transform: 'translateY(0)',
+  					clipPath: 'inset(-0.25em -0.1em -0.25em -0.1em)'
+  				}
+  			},
+  			// Hides the loader if its script never runs or never finishes
+  			'loader-failsafe': {
+  				to: {
+  					opacity: '0',
+  					visibility: 'hidden'
+  				}
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			'loader-rise': 'loader-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
+  			'loader-failsafe': 'loader-failsafe 0.4s ease-out 8s forwards'
   		}
   	}
   },

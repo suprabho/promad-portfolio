@@ -3,6 +3,7 @@ import './globals.css'
 import { Manrope, Playfair_Display, Space_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { GoogleAnalytics } from '@/components/google-analytics'
+import { SiteLoader } from '@/components/site-loader'
 
 const manrope = Manrope({ 
   subsets: ['latin'],
@@ -73,6 +74,8 @@ export default function RootLayout({
           defaultTheme="dark"
           disableTransitionOnChange
         >
+          {/* After next-themes' script, so the loader paints in the right theme */}
+          <SiteLoader />
           {children}
         </ThemeProvider>
       </body>
