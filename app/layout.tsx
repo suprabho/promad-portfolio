@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   title: 'Promad by Suprabho | Product Design & Creative Technologist Collective Portfolio',
   description: 'A showcase of creative design work and development projects',
   metadataBase: new URL('https://promad.design'),
+  // './' resolves against each page's own path, so every page gets a
+  // self-referencing canonical on the apex domain. Pages can override it.
+  alternates: {
+    canonical: './',
+  },
   openGraph: {
     title: 'Promad by Suprabho | Product Design & Creative Technologist',
     description: 'A showcase of creative design work and development projects',
