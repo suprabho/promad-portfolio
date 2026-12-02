@@ -4,6 +4,7 @@ import { Manrope, Playfair_Display, Space_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { GoogleAnalytics } from '@/components/google-analytics'
 import { SiteLoader } from '@/components/site-loader'
+import { StructuredData } from '@/components/structured-data'
 
 const manrope = Manrope({ 
   subsets: ['latin'],
@@ -78,6 +79,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${playfair.variable} ${spaceMono.variable}`}>
       <body>
+        <StructuredData />
         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID ?? ""} />
         <ThemeProvider
           attribute="class"
