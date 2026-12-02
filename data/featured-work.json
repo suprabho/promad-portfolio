@@ -2,8 +2,8 @@
   "_comment": "Homepage 'Selected work' row. Each entry names a project by its slug (company name + project name, as on /projects/<slug>). Order here is order on the site. 'outcome' is the one line shown on the card; keep it to what the project's own entry in companies.json says. 'tags' is optional and defaults to the project's first two tags.",
   "featured": [
     {
-      "project": "kidzovo-website-design-and-development",
-      "outcome": "Rebuilt kidzovo.com from Webflow into a CMS-driven Next.js site that puts 50+ partner creators on indexable pages."
+      "project": "kidzovo-kidzovo-app",
+      "outcome": "An AI-powered learning app for kids aged 2 to 8 that adapts each child's learning path to their progress."
     },
     {
       "project": "cleartax-maxitc",
