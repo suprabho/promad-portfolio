@@ -56,7 +56,7 @@ const skillColorKeys = {
 }
 
 const viewAllButtonClass =
-  "font-mono w-full group/btn opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+  "font-mono w-full group/btn can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:focus-visible:opacity-100 transition-opacity"
 
 const viewAllButtonContent = (
   <>
