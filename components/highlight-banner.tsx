@@ -56,7 +56,9 @@ export function HighlightBanner() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setShowBanner(!entry.isIntersecting)
+        // Only show once the section has scrolled above the viewport,
+        // not while it is still below it on first paint.
+        setShowBanner(!entry.isIntersecting && entry.boundingClientRect.top < 0)
       },
       { threshold: 0 }
     )
