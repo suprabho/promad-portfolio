@@ -4,6 +4,7 @@ import { SkillsGrid } from "@/components/skills-grid"
 import Header from "@/components/header"
 import { PeopleSection } from "@/components/people-section"
 import { Footer } from "@/components/footer"
+import { BookCallPill } from "@/components/book-call-pill"
 import { ActionSection } from "@/components/action-section"
 import { PortfolioClient } from "@/components/portfolio-client"
 import { HighlightBanner } from "@/components/highlight-banner"
@@ -43,6 +44,7 @@ export default async function Portfolio() {
         <VismayProducts footshortsData={footshortsData} vizf1Data={vizf1Data} viznbaData={viznbaData} />
         <ActionSection />
         <Footer />
+        <BookCallPill />
       </div>
     </PortfolioClient>
   )
