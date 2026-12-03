@@ -16,7 +16,7 @@ const description = "Group, collapse, and move layers together in After Effects.
 const ogImage = "/images/products/pro-timeline/preview.png"
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: "https://promad.design/pro-timeline" },
   icons: { icon: [{ url: LOGO_SRC, type: "image/svg+xml" }] },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://promad.design/pro-timeline",
-    siteName: "Promad Design",
+    siteName: "Promad Design Studio",
     images: [{ url: ogImage, width: 500, height: 500, alt: "Pro Timeline logo on graphite" }],
     locale: "en_US",
     type: "website",

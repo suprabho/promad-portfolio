@@ -1,4 +1,5 @@
 import companiesData from '@/data/companies.json'
+import featuredData from '@/data/featured-work.json'
 import type { Project } from '@/types/project'
 
 // Portfolio content lives in data/companies.json and is read at build time.
@@ -69,4 +70,31 @@ export function getProjects(): PortfolioProject[] {
 
 export function getProjectBySlug(slug: string): PortfolioProject | undefined {
   return projects.find((project) => project.slug === slug)
+}
+
+// Homepage "Selected work" row, curated in data/featured-work.json.
+export interface FeaturedProject {
+  project: PortfolioProject
+  outcome: string
+  tags: string[]
+}
+
+interface FeaturedEntry {
+  project: string
+  outcome: string
+  tags?: string[]
+}
+
+const featured: FeaturedProject[] = (featuredData.featured as FeaturedEntry[]).map((entry) => {
+  const project = projects.find((p) => p.slug === entry.project)
+  if (!project) throw new Error(`Unknown project "${entry.project}" in data/featured-work.json`)
+  return {
+    project,
+    outcome: entry.outcome,
+    tags: (entry.tags ?? project.tags.slice(0, 2)).map((tag) => tag.trim()).filter(Boolean),
+  }
+})
+
+export function getFeaturedProjects(): FeaturedProject[] {
+  return featured
 }

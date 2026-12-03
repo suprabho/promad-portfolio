@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
     darkMode: ["class"],
@@ -142,16 +143,35 @@ const config: Config = {
   					opacity: '0',
   					visibility: 'hidden'
   				}
+  			},
+  			// Hero poster (components/hero-section.tsx): a CSS copy of the Spline
+  			// scene's loop, measured from its frames, for screens that skip the
+  			// 3D runtime. The poster is the scene's largest pose.
+  			'hero-mark-breathe': {
+  				'0%, 100%': {
+  					transform: 'none'
+  				},
+  				'50%': {
+  					transform: 'rotate(6deg) scale(0.725)'
+  				}
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out',
   			'loader-rise': 'loader-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
-  			'loader-failsafe': 'loader-failsafe 0.4s ease-out 8s forwards'
+  			'loader-failsafe': 'loader-failsafe 0.4s ease-out 8s forwards',
+  			'hero-mark-breathe': 'hero-mark-breathe 4s ease-in-out infinite'
   		}
   	}
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // `can-hover:` applies only on devices with a real hover pointer (mouse/trackpad),
+    // so hover-revealed UI stays visible on touch screens.
+    plugin(({ addVariant }) => {
+      addVariant("can-hover", "@media (hover: hover) and (pointer: fine)")
+    }),
+  ],
 };
 export default config;
