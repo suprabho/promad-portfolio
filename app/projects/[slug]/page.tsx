@@ -11,6 +11,7 @@ import { ArrowLeft, ArrowSquareOut } from '@phosphor-icons/react/dist/ssr'
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import type { CaseStudyDetails, SimpleDetails } from '@/types/project'
+import { bespokeCaseStudies } from '@/components/case-studies'
 
 export const dynamicParams = false
 
@@ -60,6 +61,19 @@ export default async function ProjectPage({
 
   if (!project) {
     notFound()
+  }
+
+  const Bespoke = bespokeCaseStudies[slug]
+  if (Bespoke) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main>
+          <Bespoke />
+        </main>
+        <Footer />
+      </div>
+    )
   }
 
   const companyData = project.company
