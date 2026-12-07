@@ -1,10 +1,11 @@
-import { getProjects } from '@/lib/portfolio'
+import { getCompanies, getFeaturedProjects, getProjectBySlug, type PortfolioProject } from '@/lib/portfolio'
 import Link from 'next/link'
 import Image from 'next/image'
+import { ArrowUpRight, BookOpenText } from '@phosphor-icons/react/dist/ssr'
 import Header from '@/components/header'
 import { Footer } from '@/components/footer'
-import { Card } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { CompanyProjectTabs } from '@/components/company-project-tabs'
+import { bespokeCaseStudies } from '@/components/case-studies'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -14,8 +15,172 @@ export const metadata = pageMetadata({
   path: '/projects',
 })
 
+interface FeaturedCard {
+  project: PortfolioProject
+  summary: string
+  tags: string[]
+  caseStudy: boolean
+}
+
+// Featured: the curated list in data/featured-work.json, then any project with a
+// bespoke case study page that the list leaves out, so none of those go unlinked.
+function getFeaturedCards(): FeaturedCard[] {
+  const cards: FeaturedCard[] = getFeaturedProjects().map(({ project, outcome, tags }) => ({
+    project,
+    summary: outcome,
+    tags,
+    caseStudy: project.slug in bespokeCaseStudies,
+  }))
+  for (const slug of Object.keys(bespokeCaseStudies)) {
+    if (cards.some((card) => card.project.slug === slug)) continue
+    const project = getProjectBySlug(slug)
+    if (!project) continue
+    cards.push({
+      project,
+      summary: bespokeCaseStudies[slug].intro || project.description,
+      tags: project.tags.slice(0, 2),
+      caseStudy: true,
+    })
+  }
+  return cards
+}
+
+function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  children,
+}: {
+  id: string
+  eyebrow: string
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="mb-8 md:mb-10">
+      <div className="mb-3 flex items-center gap-4">
+        <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{eyebrow}</span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+      <h2 id={id} className="mb-2 text-3xl font-bold md:text-4xl">
+        {title}
+      </h2>
+      <p className="max-w-2xl text-lg text-muted-foreground">{children}</p>
+    </div>
+  )
+}
+
+function CaseStudyBadge() {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-background/90 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm backdrop-blur">
+      <BookOpenText className="h-3.5 w-3.5" weight="bold" />
+      Case study
+    </span>
+  )
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span
+          key={tag}
+          className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground"
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function ArrowChip() {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background"
+    >
+      <ArrowUpRight className="h-4 w-4" weight="bold" />
+    </span>
+  )
+}
+
+const cardLink =
+  'group overflow-hidden rounded-br-[32px] rounded-tl-[32px] border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-safe:hover:-translate-y-1'
+
+// The first featured project gets a wide card with room for its full summary
+function LeadCard({ card }: { card: FeaturedCard }) {
+  const { project, summary, tags, caseStudy } = card
+  return (
+    <Link href={`/projects/${project.slug}`} className={`${cardLink} grid md:grid-cols-5`}>
+      <div className="relative aspect-[2/1] w-full overflow-hidden bg-muted md:col-span-3 md:aspect-auto md:min-h-[360px]">
+        {project.thumbnail && (
+          <Image
+            src={project.thumbnail}
+            alt={`${project.name} for ${project.company.name}`}
+            fill
+            priority
+            sizes="(min-width: 768px) 60vw, 100vw"
+            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+          />
+        )}
+        {caseStudy && (
+          <div className="absolute left-4 top-4">
+            <CaseStudyBadge />
+          </div>
+        )}
+      </div>
+      <div className="flex flex-col p-6 md:col-span-2 md:p-8">
+        <p className="mb-3 font-mono text-sm text-primary/80">@ {project.company.name}</p>
+        <h3 className="mb-3 font-serif text-3xl font-semibold italic leading-tight md:text-4xl">
+          {project.name}
+        </h3>
+        <p className="mb-6 text-lg text-muted-foreground">{summary}</p>
+        <div className="mt-auto flex items-end justify-between gap-3">
+          <Tags tags={tags} />
+          <ArrowChip />
+        </div>
+      </div>
+    </Link>
+  )
+}
+
+function FeaturedProjectCard({ card }: { card: FeaturedCard }) {
+  const { project, summary, tags, caseStudy } = card
+  return (
+    <Link href={`/projects/${project.slug}`} className={`${cardLink} flex h-full flex-col`}>
+      <div className="relative aspect-[2/1] w-full overflow-hidden bg-muted">
+        {project.thumbnail && (
+          <Image
+            src={project.thumbnail}
+            alt={`${project.name} for ${project.company.name}`}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+          />
+        )}
+        {caseStudy && (
+          <div className="absolute left-3 top-3">
+            <CaseStudyBadge />
+          </div>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <p className="mb-2 font-mono text-sm text-primary/80">@ {project.company.name}</p>
+        <h3 className="mb-2 font-serif text-2xl font-semibold italic leading-tight">{project.name}</h3>
+        <p className="mb-5 text-muted-foreground">{summary}</p>
+        <div className="mt-auto flex items-end justify-between gap-3">
+          <Tags tags={tags} />
+          <ArrowChip />
+        </div>
+      </div>
+    </Link>
+  )
+}
+
 export default function ProjectsPage() {
-  const projects = getProjects()
+  const [lead, ...featured] = getFeaturedCards()
+  const companies = getCompanies().filter((company) => company.projects.length > 0)
 
   return (
     <div className="min-h-screen bg-background">
@@ -29,71 +194,31 @@ export default function ProjectsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => {
-              const companyData = project.company
+          {lead && (
+            <section aria-labelledby="featured-heading" className="mb-20 md:mb-28">
+              <SectionHeading id="featured-heading" eyebrow="01 / Featured" title="Featured">
+                In-depth work with the full story behind it
+              </SectionHeading>
+              <div className="space-y-6">
+                <LeadCard card={lead} />
+                <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {featured.map((card) => (
+                    <li key={card.project.slug}>
+                      <FeaturedProjectCard card={card} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
 
-              return (
-                <Link
-                  key={project.slug}
-                  href={`/projects/${project.slug}`}
-                  className="group"
-                >
-                  <Card className="overflow-hidden h-full hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
-                    <div className="relative h-48 w-full overflow-hidden bg-muted">
-                      {project.thumbnail && (
-                        <Image
-                          src={project.thumbnail}
-                          alt={`${project.name} thumbnail`}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-300 group-hover:scale-110"
-                        />
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/60" />
-                    </div>
-                    <div className="p-6">
-                      <h2 className="font-serif italic text-2xl font-semibold mb-2 group-hover:text-primary transition-colors">
-                        {project.name}
-                      </h2>
-                      {companyData && (
-                        <p className="font-mono text-sm text-primary/80 mb-3">
-                          @ {companyData.name}
-                        </p>
-                      )}
-                      {project.description && (
-                        <p className="text-muted-foreground line-clamp-2 mb-4">
-                          {project.description}
-                        </p>
-                      )}
-                      {project.tags && project.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mb-4">
-                          {project.tags.slice(0, 3).map((tag, tagIndex) => (
-                            <Badge key={tagIndex} variant="secondary" className="text-xs">
-                              {tag}
-                            </Badge>
-                          ))}
-                          {project.tags.length > 3 && (
-                            <Badge variant="outline" className="text-xs">
-                              +{project.tags.length - 3}
-                            </Badge>
-                          )}
-                        </div>
-                      )}
-                      <span className="text-primary font-medium text-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                        View Project →
-                      </span>
-                    </div>
-                  </Card>
-                </Link>
-              )
-            })}
-          </div>
-
-          {projects.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground text-lg">No projects available yet.</p>
-            </div>
+          {companies.length > 0 && (
+            <section aria-labelledby="companies-heading">
+              <SectionHeading id="companies-heading" eyebrow="02 / By company" title="Company wise">
+                Every project at a glance, grouped by the teams we built it with
+              </SectionHeading>
+              <CompanyProjectTabs companies={companies} />
+            </section>
           )}
         </div>
       </main>
