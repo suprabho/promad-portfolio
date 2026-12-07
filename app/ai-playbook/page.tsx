@@ -46,7 +46,7 @@ import {
   PRO_TIMELINE_LAYERS,
   PRO_TIMELINE_TAGS,
 } from "./content"
-import { LATEST_ZXP_URL, LOGO_SRC as PRO_TIMELINE_LOGO } from "../pro-timeline/content"
+import { LOGO_SRC as PRO_TIMELINE_LOGO } from "../pro-timeline/content"
 
 // ─── Animation Variants ───────────────────────────────────────────
 
@@ -655,13 +655,15 @@ export default function AIPlaybook() {
                     Explore Pro Timeline
                     <ArrowRight size={16} weight="bold" />
                   </Link>
-                  <a
-                    href={LATEST_ZXP_URL}
+                  {/* The install section holds the resolved download link (beta or stable) and the
+                      installer steps; GitHub's /releases/latest 404s while only betas exist. */}
+                  <Link
+                    href="/pro-timeline#install"
                     className="inline-flex h-11 items-center gap-2 rounded-lg border border-pt-line px-5 text-[15px] font-medium text-pt-chalk transition-colors hover:bg-pt-raised"
                   >
                     <DownloadSimple size={16} weight="bold" />
                     Download
-                  </a>
+                  </Link>
                 </div>
               </div>
 
