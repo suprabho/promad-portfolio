@@ -11,6 +11,7 @@ import { ArrowLeft, ArrowSquareOut } from '@phosphor-icons/react/dist/ssr'
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import type { CaseStudyDetails, SimpleDetails } from '@/types/project'
+import { bespokeCaseStudies, CaseStudyPage } from '@/components/case-studies'
 
 export const dynamicParams = false
 
@@ -31,6 +32,17 @@ export async function generateMetadata({
     return {
       title: 'Project Not Found',
     }
+  }
+
+  const study = bespokeCaseStudies[slug]
+  if (study) {
+    return pageMetadata({
+      title: study.metaTitle,
+      description: study.intro,
+      path: `/projects/${slug}`,
+      image: study.deck[0].src,
+      imageAlt: study.deck[0].alt,
+    })
   }
 
   const name = project.name.trim()
@@ -60,6 +72,19 @@ export default async function ProjectPage({
 
   if (!project) {
     notFound()
+  }
+
+  const study = bespokeCaseStudies[slug]
+  if (study) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main>
+          <CaseStudyPage study={study} />
+        </main>
+        <Footer />
+      </div>
+    )
   }
 
   const companyData = project.company
