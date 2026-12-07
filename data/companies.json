@@ -211,7 +211,7 @@
     },
     {
       "name": "The Manufacturing Project",
-      "period": "Feb 2025 - Present",
+      "period": "Feb 2025 - June 2026",
       "description": "Marketing and branding solutions",
       "thumbnail": "/images/projects/TMP/thumbnail.png",
       "logo": {
@@ -258,7 +258,7 @@
     },
     {
       "name": "Turing",
-      "period": "March 2019 - July 2019, Apr 2020 - Feb 2021, Aug 2024 - Present",
+      "period": "March 2019 - July 2019, Apr 2020 - Feb 2021, Aug 2024 - December 2025",
       "description": "Designing for Industry scale IoT applications",
       "thumbnail": "/images/projects/turing/thumbnail.png",
       "logo": {
@@ -408,7 +408,7 @@
     },
     {
       "name": "myAIcademy",
-      "period": "Mar 2025 - Present",
+      "period": "Mar 2025 - December 2025",
       "description": "Designing an MVP app for a gamified AI learning experience",
       "thumbnail": "/images/projects/myAIcademy/thumbnail.png",
       "logo": {

@@ -154,6 +154,16 @@ const config: Config = {
   				'50%': {
   					transform: 'rotate(6deg) scale(0.725)'
   				}
+  			},
+  			// Projects page company tabs (components/company-project-tabs.tsx):
+  			// fills the active tab's bar; its animationend advances to the next tab.
+  			'tab-progress': {
+  				from: {
+  					transform: 'scaleX(0)'
+  				},
+  				to: {
+  					transform: 'scaleX(1)'
+  				}
   			}
   		},
   		animation: {
@@ -161,7 +171,8 @@ const config: Config = {
   			'accordion-up': 'accordion-up 0.2s ease-out',
   			'loader-rise': 'loader-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
   			'loader-failsafe': 'loader-failsafe 0.4s ease-out 8s forwards',
-  			'hero-mark-breathe': 'hero-mark-breathe 4s ease-in-out infinite'
+  			'hero-mark-breathe': 'hero-mark-breathe 4s ease-in-out infinite',
+  			'tab-progress': 'tab-progress var(--tab-duration, 8s) linear forwards'
   		}
   	}
   },
