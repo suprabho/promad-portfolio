@@ -97,9 +97,9 @@ export default async function ProjectPage({
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="pt-24 pb-16">
+      <main className="pb-16">
         {/* Hero Section */}
-        <div className="relative h-[50vh] min-h-[400px] w-full overflow-hidden">
+        <div className="relative h-[75vh] min-h-[560px] w-full overflow-hidden">
           {project.thumbnail && (
             <Image
               src={project.thumbnail}
