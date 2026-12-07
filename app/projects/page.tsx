@@ -47,21 +47,15 @@ function getFeaturedCards(): FeaturedCard[] {
 
 function SectionHeading({
   id,
-  eyebrow,
   title,
   children,
 }: {
   id: string
-  eyebrow: string
   title: string
   children: React.ReactNode
 }) {
   return (
     <div className="mb-8 md:mb-10">
-      <div className="mb-3 flex items-center gap-4">
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{eyebrow}</span>
-        <span className="h-px flex-1 bg-border" />
-      </div>
       <h2 id={id} className="mb-2 text-3xl font-bold md:text-4xl">
         {title}
       </h2>
@@ -178,9 +172,31 @@ function FeaturedProjectCard({ card }: { card: FeaturedCard }) {
   )
 }
 
+// Tab order for the company-wise section. Set here, not in data/companies.json,
+// because that file's order places the homepage grid. Companies not listed
+// follow in the file's order.
+const COMPANY_TAB_ORDER = [
+  'kidzovo',
+  'merkle-science',
+  'cleartax',
+  '1mg',
+  'microsoft',
+  'turing',
+  'gostops',
+  'proffy',
+  'myaicademy',
+]
+
+function tabRank(slug: string) {
+  const index = COMPANY_TAB_ORDER.indexOf(slug)
+  return index === -1 ? COMPANY_TAB_ORDER.length : index
+}
+
 export default function ProjectsPage() {
   const [lead, ...featured] = getFeaturedCards()
-  const companies = getCompanies().filter((company) => company.projects.length > 0)
+  const companies = getCompanies()
+    .filter((company) => company.projects.length > 0)
+    .sort((a, b) => tabRank(a.slug) - tabRank(b.slug))
 
   return (
     <div className="min-h-screen bg-background">
@@ -196,7 +212,7 @@ export default function ProjectsPage() {
 
           {lead && (
             <section aria-labelledby="featured-heading" className="mb-20 md:mb-28">
-              <SectionHeading id="featured-heading" eyebrow="01 / Featured" title="Featured">
+              <SectionHeading id="featured-heading" title="Featured">
                 In-depth work with the full story behind it
               </SectionHeading>
               <div className="space-y-6">
@@ -214,7 +230,7 @@ export default function ProjectsPage() {
 
           {companies.length > 0 && (
             <section aria-labelledby="companies-heading">
-              <SectionHeading id="companies-heading" eyebrow="02 / By company" title="Company wise">
+              <SectionHeading id="companies-heading" title="Company wise">
                 Every project at a glance, grouped by the teams we built it with
               </SectionHeading>
               <CompanyProjectTabs companies={companies} />
