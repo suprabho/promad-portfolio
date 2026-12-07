@@ -132,7 +132,7 @@ export default async function CompanyPage({
                 >
                   <Card className="overflow-hidden h-full hover:shadow-xl transition-all duration-300">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-                      <div className="relative h-64 md:h-full min-h-[200px] bg-muted">
+                      <div className="relative h-64 md:h-full min-h-[200px] overflow-hidden bg-muted">
                         {project.thumbnail && (
                           <Image
                             src={project.thumbnail}
