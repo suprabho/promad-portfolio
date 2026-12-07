@@ -40,7 +40,7 @@ export default function ProjectsPage() {
                   className="group"
                 >
                   <Card className="overflow-hidden h-full hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
-                    <div className="relative h-48 w-full bg-muted">
+                    <div className="relative h-48 w-full overflow-hidden bg-muted">
                       {project.thumbnail && (
                         <Image
                           src={project.thumbnail}
