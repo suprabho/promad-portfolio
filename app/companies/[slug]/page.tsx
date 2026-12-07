@@ -123,51 +123,55 @@ export default async function CompanyPage({
           {company.projects.length === 0 ? (
             <p className="text-muted-foreground">No projects available yet.</p>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {company.projects.map((project) => (
                 <Link
                   key={project.slug}
                   href={`/projects/${project.slug}`}
                   className="group"
                 >
-                  <Card className="overflow-hidden h-full hover:shadow-xl transition-all duration-300">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-                      <div className="relative h-64 md:h-full min-h-[200px] overflow-hidden bg-muted">
-                        {project.thumbnail && (
-                          <Image
-                            src={project.thumbnail}
-                            alt={`${project.name} thumbnail`}
-                            fill
-                            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        )}
-                      </div>
-                      <div className="p-6 flex flex-col justify-center">
-                        <h3 className="font-serif italic text-2xl font-semibold mb-3 group-hover:text-primary transition-colors">
-                          {project.name}
-                        </h3>
-                        {project.description && (
-                          <p className="text-muted-foreground mb-4 line-clamp-3">
-                            {project.description}
-                          </p>
-                        )}
-                        {project.tags && project.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-2 mb-4">
-                            {project.tags.slice(0, 4).map((tag, tagIndex) => (
-                              <Badge key={tagIndex} variant="secondary">
-                                {tag}
-                              </Badge>
-                            ))}
-                            {project.tags.length > 4 && (
-                              <Badge variant="outline">+{project.tags.length - 4}</Badge>
-                            )}
-                          </div>
-                        )}
-                        <span className="text-primary font-medium text-sm">
-                          View Project →
-                        </span>
-                      </div>
+                  <Card className="overflow-hidden h-full hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
+                    <div className="relative h-48 w-full overflow-hidden bg-muted">
+                      {project.thumbnail && (
+                        <Image
+                          src={project.thumbnail}
+                          alt={`${project.name} thumbnail`}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-110"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/60" />
+                    </div>
+                    <div className="p-6">
+                      <h3 className="font-serif italic text-2xl font-semibold mb-2 group-hover:text-primary transition-colors">
+                        {project.name}
+                      </h3>
+                      <p className="font-mono text-sm text-primary/80 mb-3">
+                        @ {company.name}
+                      </p>
+                      {project.description && (
+                        <p className="text-muted-foreground line-clamp-2 mb-4">
+                          {project.description}
+                        </p>
+                      )}
+                      {project.tags && project.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {project.tags.slice(0, 3).map((tag, tagIndex) => (
+                            <Badge key={tagIndex} variant="secondary" className="text-xs">
+                              {tag}
+                            </Badge>
+                          ))}
+                          {project.tags.length > 3 && (
+                            <Badge variant="outline" className="text-xs">
+                              +{project.tags.length - 3}
+                            </Badge>
+                          )}
+                        </div>
+                      )}
+                      <span className="text-primary font-medium text-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                        View Project →
+                      </span>
                     </div>
                   </Card>
                 </Link>
