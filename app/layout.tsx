@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Manrope, Playfair_Display, Space_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
-import { GoogleAnalytics } from '@/components/google-analytics'
+import { Analytics } from '@vercel/analytics/next'
 import { SiteLoader } from '@/components/site-loader'
 import { StructuredData } from '@/components/structured-data'
 
@@ -80,7 +80,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${playfair.variable} ${spaceMono.variable}`}>
       <body>
         <StructuredData />
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID ?? ""} />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -90,6 +89,7 @@ export default function RootLayout({
           <SiteLoader />
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )

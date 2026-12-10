@@ -1,16 +1,10 @@
-import { getFirebaseAnalytics } from "./firebase"
+import { track } from "@vercel/analytics"
 
-type AnalyticsEventParams = {
-  [key: string]: any
-}
+type AnalyticsEventParams = Record<string, string | number | boolean | null>
 
 export const sendAnalyticsEvent = (
   eventName: string,
   eventParams?: AnalyticsEventParams
 ) => {
-  void getFirebaseAnalytics().then(async (analytics) => {
-    if (!analytics) return
-    const { logEvent } = await import("firebase/analytics")
-    logEvent(analytics, eventName, eventParams)
-  })
+  track(eventName, eventParams)
 }
