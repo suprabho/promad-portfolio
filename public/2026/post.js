@@ -19,6 +19,7 @@ float edge(vec2 p,float w){vec2 e=w/res;float d=raw(p);if(d>=1.)return 0.;float 
 float ao(vec2 p,float R,float amt){float d=raw(p);if(d>=1.)return 1.;vec3 o=vp(p),n=normalize(cross(dFdx(o),dFdy(o)));float r=R/(pix*-o.z),s=0.,a=SPIN*6.283;r=min(r,res.y*.12);
   for(int i=0;i<TAPS;i++){float f=(float(i)+.5)/float(TAPS);vec3 v=vp(p+vec2(cos(a),sin(a))*r*f/res)-o;a+=2.4;float l=dot(v,v);s+=max(0.,dot(v,n)-.04)/(l+.12)*step(l,R*R*2.);}
   return clamp(1.-s*amt/float(TAPS),0.,1.);}
+bool lost(vec4 c){uvec4 b=floatBitsToUint(c)&0x7f800000u;return any(equal(b,uvec4(0x7f800000u)));} // not a number: one such pixel would spread into a dark block when blurred
 vec3 lum3(vec3 c){return vec3(dot(c,vec3(.2126,.7152,.0722)));}
 void put(vec3 c){gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
@@ -49,7 +50,7 @@ const FINISH = {
   shade: `void main(){gl_FragColor=vec4(vec3(ao(u,2.4,2.)),1.);}`,
   aura: `float soft(vec2 p){float z=lin(raw(p)),s=0.,w=0.;vec2 e=2./res;for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,mod(float(i),2.)*2.-1.)*e;float k=1./(.004+abs(lin(raw(p+o))-z)/z);s+=texture2D(tO,p+o).r*k;w+=k;}return s/w;}
     uniform float night,mist,far,flash,show,tilt;uniform vec3 orb;
-    void main(){vec4 s=texture2D(tC,u),t=texture2D(tB,u);if(tilt>0.)s=mix(s,t,tilt*smoothstep(.27,.56,abs(u.y-.52)));vec3 b=texture2D(tA,u).rgb;float open=clamp(1.-s.a,0.,1.);
+    void main(){vec4 s=texture2D(tC,u),t=texture2D(tB,u);if(lost(s))s=vec4(0.);if(tilt>0.)s=mix(s,t,tilt*smoothstep(.27,.56,abs(u.y-.52)));vec3 b=texture2D(tA,u).rgb;float open=clamp(1.-s.a,0.,1.);
     if(open>.01){vec3 sky=b;vec2 g=gl_FragCoord.xy/dpr/3.,i=floor(g);float h=hash(i);sky+=night*step(.9972,h)*smoothstep(.5,.05,length(fract(g)-.5))*(.55+.45*sin(time*(1.+h*3.)+h*900.))*vec3(.9,.93,1.); // stars
       vec2 q=(u-orb.xy)*vec2(res.x/res.y,1.);float d=length(q),r=.034;vec3 face=orb.z>.5?vec3(.97,.96,.88)*(1.-.16*smoothstep(.35,.6,noise(q*95.+3.))):vec3(1.,.93,.72);sky+=show*(orb.z>.5?vec3(.3,.34,.6):vec3(1.,.55,.25))*exp(-d*9.)*.5;sky=mix(sky,face,show*smoothstep(r+.0015,r-.0015,d));b=mix(b,sky,1.);} // the low sun, or the moon
     vec3 c=s.rgb+open*b;c*=mix(vec3(1.),mix(vec3(.3,.26,.34),vec3(1.),open>.99?1.:soft(u)),.72*(1.-open));vec3 roll=.55+.42*(1.-exp(-max(c-.55,0.)/.5));c=mix(mix(c,roll,step(.55,c)),c,max(open,night)); // whites keep their shape
@@ -68,7 +69,7 @@ export function makePost(R) {
   const plain = (fragmentShader, uniforms) => new T.ShaderMaterial({ vertexShader: VERT, fragmentShader, uniforms, depthTest: false, depthWrite: false, toneMapped: false });
   const finish = Object.fromEntries(Object.entries(FINISH).map(([k, f]) => [k, plain((k === 'shade' ? '#define SPIN ((mod(floor(gl_FragCoord.x),4.)*4.+mod(floor(gl_FragCoord.y),4.)*7.+.5)/16.)\n' : '') + HEAD + f, U)]));
   const blurU = { t: v(), dir: { value: new T.Vector2() }, cut: { value: 0 } };
-  const blur = plain(`varying vec2 u;uniform sampler2D t;uniform vec2 dir;uniform float cut;void main(){vec4 s=vec4(0.);float w=0.;for(int i=-6;i<=6;i++){float f=float(i),g=exp(-f*f/14.);vec4 c=texture2D(t,u+dir*f);c.rgb=max(vec3(0.),min(c.rgb,vec3(6.))-cut);s+=c*g;w+=g;}gl_FragColor=s/w;}`, blurU);
+  const blur = plain(`varying vec2 u;uniform sampler2D t;uniform vec2 dir;uniform float cut;bool lost(vec4 c){uvec4 b=floatBitsToUint(c)&0x7f800000u;return any(equal(b,uvec4(0x7f800000u)));}void main(){vec4 s=vec4(0.);float w=1e-5;for(int i=-6;i<=6;i++){float f=float(i),g=exp(-f*f/14.);vec4 c=texture2D(t,u+dir*f);if(lost(c))continue;c.rgb=max(vec3(0.),min(c.rgb,vec3(6.))-cut);s+=c*g;w+=g;}gl_FragColor=s/w;}`, blurU);
   const flowU = { f0: { value: new T.Color() }, f1: { value: new T.Color() }, f2: { value: new T.Color() }, f3: { value: new T.Color() }, time: { value: 0 }, asp: { value: 1 } }, flow = plain(FLOW, flowU);
   const small = () => new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }), A = small(), B = small(), F = small(), D = new T.WebGLRenderTarget(4, 4, { depthBuffer: false }); F.setSize(256, 160);
   let main = null, K = null, way = null, w = 1, h = 1;

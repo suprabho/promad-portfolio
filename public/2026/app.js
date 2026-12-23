@@ -138,14 +138,20 @@ let toy = location.hash === '#toy';
 function dress() { document.body.dataset.look = toy ? 'toy' : 'aura'; for (const [k, v] of Object.entries((toy ? TOY_WAY : WAY).ui)) document.documentElement.style.setProperty('--' + k, v); for (const b of bricks) b.setAttribute('aria-checked', String(toy)); }
 const bricks = [...document.querySelectorAll('.brick')], wear = () => city.load(toy ? TOY : LOOK, toy ? TOY_WAY : WAY); dress();
 setT(12);
+/* the preloader covers the page while the city is made. Each step first lets the browser show its words */
+const veil = $('loader'), painted = () => new Promise((r) => { const t = setTimeout(r, 300); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); })); }); // the timer is for a tab in the background, which draws no frames
+const say = (words) => { veil.querySelector('p').textContent = words; veil.classList.remove('done'); return painted(); };
+const reveal = async () => { await painted(); await painted(); await painted(); veil.classList.add('done'); }; // by now the first frames are on screen
+await say('Raising the buildings');
 try { city = makeCity({ S, $, calm, sum, clamp, byId, setT, stop, pick, endTour, nextWay: () => {}, tick }); wear(); } catch (e) { console.error(e); city = null; $('list').showModal(); }
 const game = city && makeGame({ S, $, el, icon, city, calm, setT, build, pick, hideCard, tour, leaveStop, stopCity: () => { stop(); endTour(); pickLine(null); S.sel = null; hideCard(); } });
 if (!game) document.body.dataset.mode = S.mode = 'city';
+say('Turning on the lights').then(reveal);
 /* toy bricks: the same city, month, hour and view, built again in the other look */
 let changing = false;
 for (const b of bricks) b.onclick = () => {
-  if (!city || changing) return; changing = true; toy = !toy; dress(); document.body.classList.add('changing'); // the picture fades to the colour of the table while the bricks change
-  setTimeout(() => { wear(); game.relook(); city.line(S.line); if (S.mode === 'city') city.again(); requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.remove('changing'); changing = false; })); }, calm ? 0 : 240);
+  if (!city || changing) return; changing = true; toy = !toy; dress(); document.body.classList.add('changing'); say(toy ? 'Swapping in the toy bricks' : 'Putting the glass back');
+  setTimeout(async () => { wear(); game.relook(); city.line(S.line); await reveal(); if (S.mode === 'city') city.again(); document.body.classList.remove('changing'); changing = false; }, calm ? 60 : 480); // once the preloader has faded in
 };
 if (!city) for (const b of bricks) b.hidden = true;
 window.__city = { game, S, city, setT, pick, pickLine, tour, byId, LINES };

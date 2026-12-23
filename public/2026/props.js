@@ -34,7 +34,7 @@ const cloudMap = () => keep('cloud', () => {
 });
 export function makeEarth({ mesh, group }, r) { // returns [globe, clouds, air]
   const m = new T.MeshStandardMaterial({ map: earthMap(), roughnessMap: seaShine(), roughness: 1, metalness: 0 }), cloud = new T.MeshLambertMaterial({ map: cloudMap(), transparent: true, depthWrite: false });
-  const air = new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying float k; void main(){ vec4 p = modelViewMatrix * vec4(position,1.); k = 1. - abs(dot(normalize(normalMatrix * normal), normalize(-p.xyz))); gl_Position = projectionMatrix * p; }', fragmentShader: 'varying float k; void main(){ gl_FragColor = vec4(.62,.88,1., pow(k,2.6)*.85); }' });
+  const air = new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying float k; void main(){ vec4 p = modelViewMatrix * vec4(position,1.); k = 1. - abs(dot(normalize(normalMatrix * normal), normalize(-p.xyz))); gl_Position = projectionMatrix * p; }', fragmentShader: 'varying float k; void main(){ gl_FragColor = vec4(.62,.88,1., pow(max(k,0.),2.6)*.85); }' });
   return [mesh(new T.SphereGeometry(r, 56, 40), m), mesh(new T.SphereGeometry(r * 1.018, 48, 32), cloud), mesh(new T.SphereGeometry(r * 1.05, 40, 28), air)];
 }
 export const makeSatellite = ({ mesh, group }) => group(mesh(bevel(0.2, 0.2, 0.26), '#ffd83d'), mesh(join([-1, 1].flatMap((s) => [0.24, 0.46].map((x) => new T.BoxGeometry(0.2, 0.02, 0.24).translate(s * x, 0, 0)))), '#2b56c9'), mesh(new T.CylinderGeometry(0.012, 0.012, 1.1, 6), '#ffffff', 0, 0, 0, [0, 0, H]), mesh(new T.ConeGeometry(0.09, 0.08, 14, 1, true), '#ffffff', 0, -0.16, 0));
@@ -95,7 +95,7 @@ export function makeLens({ mesh, group }) { // desk: [page, page edge, shade, gl
       vec3 page(vec2 q){vec2 u=q/size+.5;vec3 c=texture2D(map,vec2(u.x,1.-u.y)).rgb;vec2 e=step(abs(q),size*.5);return mix(vec3(.86,.84,.93),c,e.x*e.y);}
       void main(){vec3 d=normalize(p-eye),m=normalize(-eye);float k=length(p.xz)/r,k2=k*k;vec2 mid=at+m.xz*(lift/max(.6,-m.y))*.3,off=p.xz/(2.1-.75*k2*k2);
         vec3 c=vec3(page(mid+off*1.012).r,page(mid+off).g,page(mid+off*.988).b);
-        vec3 n=normalize(vec3(p.x*.62,1.,p.z*.62));float f=pow(1.-abs(dot(n,-d)),3.);vec3 h=reflect(d,n);
+        vec3 n=normalize(vec3(p.x*.62,1.,p.z*.62));float f=pow(max(0.,1.-abs(dot(n,-d))),3.);vec3 h=reflect(d,n);
         float soft=smoothstep(.10,.0,abs(h.x-.12)-.17)*smoothstep(.10,.0,abs(h.z+.42)-.13)*step(0.,h.y);
         c*=mix(1.03,.74,smoothstep(.8,1.,k));c=mix(c,vec3(.86,.95,1.),f*.55+.035);c+=soft*.6;c+=vec3(.5,.62,.7)*smoothstep(.9,.96,k)*smoothstep(1.,.965,k)*.5;gl_FragColor=vec4(c*lit,1.);}` });
   const dome = new T.SphereGeometry(1, 40, 12, 0, TAU, 0, H).scale(R, 0.13, R), steel = new T.MeshStandardMaterial({ color: '#e3e6ea', roughness: 0.18, metalness: 0.55 }), brass = new T.MeshStandardMaterial({ color: '#e0b155', roughness: 0.28, metalness: 0.5 }), wood = new T.MeshStandardMaterial({ color: '#4a2a1a', roughness: 0.32 });

@@ -21,10 +21,17 @@
 <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/three.core.min.js">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="game.css">
 </head>
 <body data-mode="start">
+<div id="loader" role="status">
+  <div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p>Opening the city</p>
+</div>
+<noscript><style>#loader{display:none}</style></noscript>
 <canvas id="view" tabindex="0" aria-label="3D city of projects. Use the project list for a text version."></canvas>
 <div id="labels" aria-hidden="true"></div>
 
@@ -72,7 +79,7 @@
 </footer>
 
 <dialog id="list" aria-label="All projects"></dialog>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js" onerror="document.querySelector('#loader p').textContent='The city could not load. Please refresh the page.';document.querySelector('#loader').classList.add('stuck')"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
