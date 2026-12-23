@@ -17,6 +17,10 @@ const nextConfig = {
       { protocol: 'https', hostname: 'aura.promad.design' },
     ],
   },
+  // The 2026 year in review is a self-contained page in public/2026 (plain modules, no build step)
+  async rewrites() {
+    return [{ source: '/2026', destination: '/2026/index.html' }]
+  },
   // Send www.promad.design to the apex domain so search engines index one copy
   async redirects() {
     return [
