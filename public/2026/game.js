@@ -135,7 +135,7 @@ export function makeGame({ S, $, el, icon, city, calm, setT, build, pick, hideCa
       for (const [n, f] of [392, 523, 659].entries()) note(f, 0.5, 'triangle', 0.05, n * 0.12);
     }
     const names = more && !stay ? (more.m - s.m > 1 ? MONTHS : FULL).slice(s.m, more.m) : [];
-    tour(k, { kept: mine_, crane: names.length > 0, step: `${i + 1} of 12 months`, label: names.length ? 'Stack ' + names.join(' and ') : more ? 'Next' : 'See your year',
+    tour(k, { kept: mine_, crane: names.length > 0, step: `${i + 1} of 12 months`, label: names.length ? 'Stack ' + names.join(' and ') : more ? 'Next' : 'Wrap the year',
       go: () => { if (performance.now() - opened < 700) return; stay ? visit(k + 1) : more ? resume() : (leaveStop(), finish(true)); } }); // the short wait ignores a tap meant for the crane
   }
   function resume() { leaveStop(); enter(); setMode('play'); canvas.focus({ preventScroll: true }); paintBars(); city.shift(); bars[i].classList.remove('now'); bars[i + 1].classList.add('now'); say(`${FULL[i + 1]} is next`); wait = 1.5; }
@@ -185,7 +185,7 @@ export function makeGame({ S, $, el, icon, city, calm, setT, build, pick, hideCa
   function over() {
     const { score, record, prizes: n, lost } = result, share = score / ALL;
     const title = share > 0.93 ? 'Almost nothing lost' : share > 0.6 ? 'The year is standing' : 'Thin, but standing';
-    const copy = act('Copy score', async () => { const t = `I kept ${num(score)} of ${num(ALL)} pieces of work and won ${n} of 11 landmarks building a city in a year.`; try { await navigator.clipboard.writeText(t); copy.lastChild.textContent = 'Copied'; } catch { copy.lastChild.textContent = 'Copying is blocked here'; } }, false, 'copy');
+    const copy = act('Copy score', async () => { const t = `"My year of building, wrapped": I kept ${num(score)} of ${num(ALL)} pieces of work and won ${n} of 11 landmarks.`; try { await navigator.clipboard.writeText(t); copy.lastChild.textContent = 'Copied'; } catch { copy.lastChild.textContent = 'Copying is blocked here'; } }, false, 'copy');
     panel(COLOR[11], record ? 'Your best so far' : `Your best is ${num(saved.best)}`, title, leave, el('div', { className: 'big', textContent: num(score) }),
       el('p', { textContent: `of ${num(ALL)} pieces of work kept, with ${n} of 11 landmarks won.${lost ? ` ${lost} ${lost === 1 ? 'month' : 'months'} went over the side.` : ''}` }), el('p', { textContent: 'Tap a month below to see what was built.' }),
       el('div', { className: 'acts' }, act('Explore the city', () => explore(), true), act('Stack again', () => play(false), false, 'again'), copy));

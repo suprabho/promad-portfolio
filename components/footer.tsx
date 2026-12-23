@@ -15,7 +15,7 @@ const exploreLinks = [
 ]
 
 // A static page outside the app router, so it needs a full page load rather than next/link
-const yearInReview = { label: "2026 in review", href: "/2026" }
+const yearInReview = { label: "2026, wrapped", href: "/2026" }
 
 export function Footer() {
   return (
