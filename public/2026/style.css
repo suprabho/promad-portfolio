@@ -44,11 +44,11 @@ h1 span{display:block}
 #tools .main{background:var(--btn);color:var(--on-btn);padding:0 20px 0 15px;font-weight:700}
 
 /* the toy brick switch sits above the bottom panel, in the city and on the opening and score */
-.brick{position:absolute;right:16px;bottom:calc(100% + 12px);width:64px;height:36px;padding:0;border:3px solid var(--paper);border-radius:18px;background:#d92b22;color:#fff;box-shadow:var(--lift);font-size:19px;pointer-events:auto;transition:background .2s}
+.brick{position:absolute;right:16px;bottom:calc(100% + 12px);width:66px;height:36px;padding:0;border:3px solid var(--paper);border-radius:18px;background:#d3d5cf;color:#1b1c17;box-shadow:var(--lift);font-size:18px;pointer-events:auto;transition:color .2s}
 .brick::after{content:"";position:absolute;inset:-8px} /* easier to hit than it looks */
-.brick i{position:absolute;right:7px;top:50%;translate:0 -50%;transition:right .2s}
-.brick span{position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
-.brick[aria-checked=true]{background:#2f9e4d}.brick[aria-checked=true] i{right:32px}.brick[aria-checked=true] span{left:32px}
+.brick i{position:absolute;z-index:1;right:2px;top:2px;width:26px;height:26px;display:grid;place-items:center} /* stays put; the circle slides under it */
+.brick span{position:absolute;left:2px;top:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:translate .25s,background .25s}
+.brick[aria-checked=true]{color:#fff}.brick[aria-checked=true] span{background:#d92b22;translate:30px}
 #year .brick{right:4px}
 #row{display:flex;align-items:center;gap:12px;margin:0 0 8px}#row .brick{position:relative;right:auto;bottom:auto;flex:none}
 :is([data-mode=play],[data-mode=story]) .brick{display:none}
