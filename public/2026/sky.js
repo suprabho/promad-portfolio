@@ -6,9 +6,9 @@ const { sin, cos, PI, min, max, abs, floor, exp } = Math, mix = (a, b, k) => a +
 export const monthAt = (t) => min(11, max(0, Math.ceil(t - 1e-4) - 1)); // the end of a month still belongs to it
 const CALM = { n: '', snow: 0, cover: 0, rain: 0, leaf: 0, petal: 0, mist: 0, cloud: 0, storm: 0 };
 export const WEATHER = [
-  { n: 'Snow', snow: 1, cover: 1, cloud: 0.35 }, { n: 'Frost and mist', snow: 0.12, cover: 0.5, mist: 0.75, cloud: 0.3 }, { n: 'Spring showers', rain: 0.55, cloud: 0.45, mist: 0.1 }, { n: 'Blossom', petal: 1 },
-  { n: 'Clear skies' }, { n: 'Bright sun' }, { n: 'Summer storm', rain: 1, cloud: 1, storm: 1, mist: 0.15 }, { n: 'Long hot days', petal: 0 },
-  { n: 'First leaves fall', leaf: 0.35 }, { n: 'Falling leaves', leaf: 1, cloud: 0.1 }, { n: 'Rain and fog', rain: 0.65, cloud: 0.7, mist: 0.7, leaf: 0.15 }, { n: 'Snow', snow: 0.9, cover: 0.9, cloud: 0.3 },
+  { n: 'Snow', snow: 1, cover: 1, cloud: 0.35 }, { n: 'Frosty mist', snow: 0.12, cover: 0.5, mist: 0.75, cloud: 0.3 }, { n: 'Showers', rain: 0.55, cloud: 0.45, mist: 0.1 }, { n: 'Blossom', petal: 1 },
+  { n: 'Clear skies' }, { n: 'Bright sun' }, { n: 'Storms', rain: 1, cloud: 1, storm: 1, mist: 0.15 }, { n: 'Hot days', petal: 0 },
+  { n: 'First leaves', leaf: 0.35 }, { n: 'Leaf fall', leaf: 1, cloud: 0.1 }, { n: 'Foggy rain', rain: 0.65, cloud: 0.7, mist: 0.7, leaf: 0.15 }, { n: 'Snow', snow: 0.9, cover: 0.9, cloud: 0.3 },
 ].map((w) => ({ ...CALM, ...w }));
 /* each kind of tree through the year: [shaded leaf, lit leaf, how bare] */
 const winter = ['#6d5936', '#a98f58', 0.86], G = ['#24572f', '#7fb84a', 0], deep = ['#1f5230', '#6da844', 0];
@@ -46,7 +46,7 @@ function makeFall(world) {
 
 /* ---------- the day ---------- */
 const NIGHT = ['#2b3580', '#141a45', '#3b3a94', '#0c1130'], DAWN = ['#ffd76a', '#ffb597', '#b9a8f0', '#ffe9cf'], DUSK = ['#ffa63d', '#ff8f78', '#ab9bf0', '#ffd0a0'], GREY = ['#c9d0b4', '#c2cbb8', '#9fb9b8', '#dfe3d3'];
-export const skyName = (t, h) => { const n = WEATHER[monthAt(t)].n; return (h < 6 || h >= 18.6) && ['Clear skies', 'Bright sun', 'Long hot days'].includes(n) ? 'Clear night' : n; };
+export const skyName = (t, h) => { const n = WEATHER[monthAt(t)].n; return (h < 6 || h >= 18.6) && ['Clear skies', 'Bright sun', 'Hot days'].includes(n) ? 'Clear night' : n; };
 export const hourName = (h) => { const n = ((Math.round(h * 2) / 2) % 24 + 24) % 24, a = floor(n) % 12 || 12; return a + (n % 1 ? ':30' : '') + (n < 12 ? ' am' : ' pm'); };
 
 import { uWet, uDark } from './skin.js';
@@ -56,18 +56,22 @@ export function makeSky({ world, sun, fill, post, way, look, white, ground, tree
   world.traverse((o) => { for (const m of [o.material].flat()) if (m?.envMap && !shiny.has(m)) shiny.set(m, m.envMapIntensity); });
   return {
     get hour() { return hour; }, get now() { return now; },
-    tick(dt, clock, target, d) {
+    tick(dt, clock, target, d, cam, facing) {
       const open = S.mode === 'city' || S.mode === 'story', free = S.mode === 'city', quick = calm ? 1 : 1 - exp(-dt * 3.2), i = monthAt(S.t), w = open && S.t > 0 ? WEATHER[i] : CALM;
       for (const k in CALM) if (k !== 'n') { now[k] += (w[k] - now[k]) * quick; if (abs(now[k]) < 0.002) now[k] = 0; } now.n = w.n; wet += ((now.rain > 0.2 ? 1 : 0) - wet) * quick * 0.6;
       if (!free) hour = 10; else { const gap = (((S.hour - hour) % 24) + 24) % 24, way2 = S.sweep ? gap : gap > 12 ? gap - 24 : gap; if (abs(way2) < 0.03 || calm) { hour = S.hour; S.sweep = false; } else hour = (hour + (S.sweep ? min(way2, dt * 4.2) : way2 * min(1, dt * 14)) + 24) % 24; }
       /* light */
       const a = ((hour - 6) / 12) * PI, high = sin(a), day = step(-0.12, 0.14, high), night = 1 - step(-0.4, 0.08, high), low = step(-0.62, -0.1, high) * (1 - step(0.12, 0.62, high)), rosy = hour < 12 ? pal.DAWN : pal.DUSK, grey = now.cloud * (free || open ? 1 : 0);
-      if (high > -0.06) at.set(cos(a) * 88, 28 + max(0, high) * 54, 30); else at.set(-38, 66, 34);
+      /* where the light comes from, measured from what it shines on: it rises and sets behind the city, crossing left to right */
+      if (high > -0.06) at.set(-cos(a) * 88, 28 + max(0, high) * 54, -18 - 34 * low); else at.set(62, 66, -34);
+      { const turn = facing * (high > -0.06 ? low : 1), c = cos(turn), s = sin(turn), { x, z } = at; at.x = x * c + z * s; at.z = z * c - x * s; } // low light is square to the way the city is first seen, so sunrise, sunset and moon are all in view
+      const ax = target.x - cam.position.x, az = target.z - cam.position.z, len = (Math.hypot(ax, az) || 1) * Math.hypot(at.x, at.z), side = (at.z * ax - at.x * az) / len, ahead = (at.x * ax + at.z * az) / len, seen = step(-0.1, 0.16, ahead); // the same light as the camera sees it: how far to the right, and how far ahead
+      at.add(sun.target.position);
       const dim = 1 - grey * 0.42; sun.intensity = look.power * (high > -0.06 ? day * dim : step(-0.06, -0.2, high) * 0.42); sun.color.copy(high > -0.06 ? A.copy(sunDay).lerp(sunLow, low * 0.72) : moon); fill.intensity = look.fill * mix(0.36, 1, day) * (1 - grey * 0.12); fill.color.copy(skyDay).lerp(skyNight, night).lerp(sunLow, low * 0.18); fill.groundColor.copy(lowDay).lerp(lowNight, night);
       sun.position.copy(at); if (at.distanceToSquared(lit) > (S.sweep ? 9 : 0.6)) { lit.copy(at); R.shadowMap.needsUpdate = true; }
       flow.forEach((c, k) => { c.copy(pal.day[k]).lerp(pal.GREY[k], grey * 0.62).lerp(rosy[k], low * (1 - grey * 0.4)).lerp(pal.NIGHT[k], night); });
       if (now.storm > 0.6 && !calm) { next -= dt; if (next < 0) { flash = 1; next = 7 + Math.random() * 6; } } flash *= exp(-dt * 5);
-      post.sky({ flow, night, mist: now.mist, far: d, flash: flash * now.storm * 0.22, orb: high > -0.06 ? [0.5 - cos(a) * 0.42, 0.5 + high * 0.4, 0] : [0.88, 0.84, 1], show: high > -0.06 ? low * 0.9 : night * (1 - grey * 0.8) });
+      post.sky({ flow, night, mist: now.mist, far: d, flash: flash * now.storm * 0.22, orb: high > -0.06 ? [0.5 + side * 0.42, 0.5 + high * 0.4 + max(0, ahead) * 0.1, 0] : [0.5 + side * 0.42, 0.84, 1], show: seen * (high > -0.06 ? low * 0.9 : night * (1 - grey * 0.8)) });
       glow.night.value = uDark.value = night; glow.lamp.color.copy(A.set('#fff1c2')).multiplyScalar(1 + night * 2.2); glow.cars.color.setScalar(mix(1, 2.6, night)); glow.pools.value = night; for (const m of glow.shows) m.visible = night > 0.02; for (const [m, v] of shiny) m.envMapIntensity = v * mix(1, 0.22, night);
       if (free !== (last !== '') || last !== String(night > 0.45)) { last = free ? String(night > 0.45) : ''; document.body.classList.toggle('night', free && night > 0.45); }
       /* seasons */

@@ -133,11 +133,11 @@ dialog section button:hover{background:var(--line)}
 #hour::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#1b2350,#2b3580 19%,#ffb597 27%,#ffe94a 36%,#faff00 52%,#ffe94a 66%,#ff7a66 77%,#3b3a94 85%,#1b2350)}
 #hour::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-shadow:0 1px 5px #0004}
 #hour::-moz-range-thumb{box-sizing:border-box;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-shadow:0 1px 5px #0004}
-#day p{margin:0;width:166px;flex:none;display:flex;gap:6px;font-size:13px;line-height:1.25;color:var(--soft);font-weight:700}#day b,#day span{display:block;white-space:nowrap}#day b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+#day p{margin:0;width:138px;flex:none;display:flex;justify-content:flex-end;gap:6px;text-align:right;font-size:13px;line-height:1.25;color:var(--soft);font-weight:700}#day b,#day span{display:block;white-space:nowrap}#day b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
 .night header{color:#fff}
 .night #labels span{background:linear-gradient(#fffbb8e6,#fff000de 55%,#ffe100e6)}
 /* on phones both sliders run edge to edge, as one panel */
 @media(max-width:700px){
   footer{padding:0}#lines{margin:0;padding:4px 16px 10px;max-width:100%}#row{margin:0}#row .brick{position:absolute;right:12px;bottom:calc(100% + 12px)}
-  #day,#time{width:100%;border-radius:0;box-shadow:none;padding:0 16px 0 10px;gap:10px}#day{height:42px;border-radius:min(18px,var(--r)) min(18px,var(--r)) 0 0;box-shadow:0 -4px 20px #0000001a}#day p{display:block;width:88px;font-size:11px}#day b{font-size:12px}#time{padding-bottom:calc(8px + var(--b))}
+  #day,#time{width:100%;border-radius:0;box-shadow:none;padding:0 16px 0 10px;gap:10px}#day{height:42px;border-radius:min(18px,var(--r)) min(18px,var(--r)) 0 0;box-shadow:0 -4px 20px #0000001a}#day p{display:block;width:62px;font-size:11px}#day b{font-size:12px}#time{padding-bottom:calc(8px + var(--b))}
 }
