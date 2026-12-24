@@ -41,8 +41,8 @@
 </header>
 
 <nav id="tools" aria-label="View">
-  <button id="play-btn" class="main"><i class="i-crane"></i>Build it</button>
-  <button id="tour-btn" class="main"><i class="i-compass"></i>Story</button>
+  <button id="play-btn" class="main"><i class="i-game"></i>Play game</button>
+  <button id="tour-btn" class="main"><i class="i-book"></i>Read story</button>
   <button id="list-btn" aria-label="All projects"><i class="i-list"></i></button>
   <button id="lines-btn" aria-label="Train lines" aria-pressed="false"><i class="i-train"></i></button>
   <button id="home-btn" aria-label="See the whole city"><i class="i-out"></i></button>
@@ -50,26 +50,28 @@
 
 <section id="start">
   <a href="/"><i class="i-prev"></i>Promad Design Studio</a>
-  <p class="year">2026 · A year of building</p>
+  <p class="year">My 2026</p>
   <h1><span>A year in code.</span> <span>A city in hindsight.</span></h1>
   <p><b>This year, I went from designing how things work to making them work.</b></p>
-  <p>1,499 merged pull requests later, I wanted to see what all that work actually looked like. So I built a city.</p>
-  <div><button id="go"><i class="i-crane"></i>Start in January</button><button id="read-btn">Just the story</button><button id="city-btn">Explore the city</button></div>
+  <p>It took 1,499 merged pull requests.</p>
+  <div><button id="go"><i class="i-game"></i>Play game</button><button id="read-btn"><i class="i-book"></i>Read story</button><button id="city-btn"><i class="i-map"></i>Explore city</button></div>
 </section>
 <div id="score" hidden><b>0</b><p></p></div>
 <nav id="gtools" aria-label="Game"><button id="sound-btn" aria-label="Sound"></button><button id="quit-btn" aria-label="Stop and go back to the start"><i class="i-x"></i></button></nav>
 <div id="pop" aria-hidden="true"></div>
-<section id="year" aria-label="The months of 2026"><button class="brick" role="switch" aria-checked="false"><i class="i-brick"></i>Toy bricks<span></span></button><p id="say" role="status"></p><div id="months"></div></section>
+<section id="year" aria-label="The months of 2026"><button class="brick" role="switch" aria-checked="false" aria-label="Toy bricks" title="Toy bricks"><i class="i-brick"></i><span></span></button><p id="say" role="status"></p><div id="months"></div></section>
 
 <section id="card" hidden aria-live="polite"></section>
 
 <footer id="dock">
-  <button class="brick" role="switch" aria-checked="false"><i class="i-brick"></i>Toy bricks<span></span></button>
   <div id="lines" role="group" aria-label="Train lines, one for each theme" hidden></div>
+  <div id="row">
   <div id="day">
     <button id="sun" aria-label="Switch to night"><i class="i-sun"></i></button>
     <input id="hour" type="range" min="0" max="24" step="0.1" value="10" aria-label="Time of day">
     <p><b id="clock">10 am</b><span id="sky"></span></p>
+  </div>
+  <button class="brick" role="switch" aria-checked="false" aria-label="Toy bricks" title="Toy bricks"><i class="i-brick"></i><span></span></button>
   </div>
   <div id="time">
     <button id="play" aria-label="Play the year"><i class="i-play"></i></button>

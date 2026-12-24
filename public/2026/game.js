@@ -16,7 +16,7 @@ const COLOR = MONTHS.map((_, i) => { // the district that did the most that mont
   const by = {}; for (const b of BUILDINGS) if (b.m?.[i]) by[b.d] = (by[b.d] || 0) + b.m[i];
   const top = Object.keys(by).sort((a, b) => by[b] - by[a])[0]; return top ? DISTRICTS[top].color : '#fff1d6';
 });
-const PRIZE = []; for (let i = 1; i < 12; i++) PRIZE[i] = busiest(i).find((b) => !PRIZE.includes(b)); // one landmark a month, never the same twice
+const PRIZE = []; for (let i = 1; i < 12; i++) PRIZE[i] = busiest(i).find((b) => !b.hush && !PRIZE.includes(b)); // one landmark a month, never the same twice
 
 const SITE = 96, W0 = 9, FLOOR = 0.62, BASE = 1.5, REACH = 10.5, PERFECT = 0.45, THIN = 6.5;
 const tall = (i) => Math.max(0.62, TOTAL[i] / 46);
