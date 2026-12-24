@@ -14,6 +14,7 @@ const STATIC_ROUTES = [
   '/pro-timeline',
   '/future-of-saas',
   '/timeline',
+  '/2026',
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

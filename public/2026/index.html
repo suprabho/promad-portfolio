@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A year in code. A city in hindsight. | Promad Design Studio</title>
+<base href="/2026/">
+<meta name="description" content="This year, I went from designing how things work to making them work. 1,499 merged pull requests later, here is what it looked like as a 3D city.">
+<link rel="canonical" href="https://promad.design/2026">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Promad Design Studio">
+<meta property="og:url" content="https://promad.design/2026">
+<meta property="og:title" content="A year in code. A city in hindsight.">
+<meta property="og:description" content="This year, I went from designing how things work to making them work. 1,499 merged pull requests later, here is what it looked like as a 3D city.">
+<meta property="og:image" content="https://promad.design/2026/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D city on a yellow background, one building for each project of 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@suprabho">
+<link rel="icon" href="/images/icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/three.core.min.js">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body data-mode="start">
+<div id="loader" role="status">
+  <div class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p>Laying the foundations…</p>
+</div>
+<noscript><style>#loader{display:none}</style></noscript>
+<canvas id="view" tabindex="0" aria-label="3D city of projects. Use the project list for a text version."></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header>
+  <h1><span>A year in code.</span> <span>A city in hindsight.</span></h1>
+  <p><b id="count">1,499</b> pull requests merged <span id="when">by December</span></p>
+</header>
+
+<nav id="tools" aria-label="View">
+  <button id="play-btn" class="main"><i class="i-crane"></i>Build it</button>
+  <button id="tour-btn" class="main"><i class="i-compass"></i>Story</button>
+  <button id="list-btn" aria-label="All projects"><i class="i-list"></i></button>
+  <button id="lines-btn" aria-label="Train lines" aria-pressed="false"><i class="i-train"></i></button>
+  <button id="home-btn" aria-label="See the whole city"><i class="i-out"></i></button>
+</nav>
+
+<section id="start">
+  <a href="/"><i class="i-prev"></i>Promad Design Studio</a>
+  <p class="year">2026 · A year of building</p>
+  <h1><span>A year in code.</span> <span>A city in hindsight.</span></h1>
+  <p><b>This year, I went from designing how things work to making them work.</b></p>
+  <p>1,499 merged pull requests later, I wanted to see what all that work actually looked like. So I built a city.</p>
+  <div><button id="go"><i class="i-crane"></i>Start in January</button><button id="read-btn">Just the story</button><button id="city-btn">Explore the city</button></div>
+</section>
+<div id="score" hidden><b>0</b><p></p></div>
+<nav id="gtools" aria-label="Game"><button id="sound-btn" aria-label="Sound"></button><button id="quit-btn" aria-label="Stop and go back to the start"><i class="i-x"></i></button></nav>
+<div id="pop" aria-hidden="true"></div>
+<section id="year" aria-label="The months of 2026"><button class="brick" role="switch" aria-checked="false"><i class="i-brick"></i>Toy bricks<span></span></button><p id="say" role="status"></p><div id="months"></div></section>
+
+<section id="card" hidden aria-live="polite"></section>
+
+<footer id="dock">
+  <button class="brick" role="switch" aria-checked="false"><i class="i-brick"></i>Toy bricks<span></span></button>
+  <div id="lines" role="group" aria-label="Train lines, one for each theme" hidden></div>
+  <div id="day">
+    <button id="sun" aria-label="Switch to night"><i class="i-sun"></i></button>
+    <input id="hour" type="range" min="0" max="24" step="0.1" value="10" aria-label="Time of day">
+    <p><b id="clock">10 am</b><span id="sky"></span></p>
+  </div>
+  <div id="time">
+    <button id="play" aria-label="Play the year"><i class="i-play"></i></button>
+    <div id="track">
+      <div id="bars" aria-hidden="true"></div>
+      <input id="month" type="range" min="0" max="12" step="0.02" value="12" aria-label="Month of 2026">
+    </div>
+  </div>
+</footer>
+
+<dialog id="list" aria-label="All projects"></dialog>
+<script type="module" src="app.js" onerror="document.querySelector('#loader p').textContent='The city could not load. Please refresh the page.';document.querySelector('#loader').classList.add('stuck')"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

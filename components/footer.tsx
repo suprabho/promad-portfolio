@@ -14,6 +14,9 @@ const exploreLinks = [
   { label: "Pro Timeline", href: "/pro-timeline" },
 ]
 
+// A static page outside the app router, so it needs a full page load rather than next/link
+const yearInReview = { label: "2026, a year in code", href: "/2026" }
+
 export function Footer() {
   return (
     <footer className="bg-background border-t">
@@ -40,6 +43,11 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a href={yearInReview.href} className={linkClass}>
+                  {yearInReview.label}
+                </a>
+              </li>
             </ul>
           </nav>
 
