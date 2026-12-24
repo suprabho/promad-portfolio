@@ -54,8 +54,10 @@ export const BUILDINGS = [
   { id: 'p-cms', d: 'studio', c: [0, 3], plot: true, start: 9, n: 'The website CMS', kind: 'Retired in October',
     what: 'A database and admin screen behind the portfolio.', why: 'A small site did not need them, so plain data files took over.', made: ['Retired in October'] },
 
-  { id: 'fam-app', who: "A parent with ten minutes", gap: "Plenty of advice, and no clear next step.", d: 'family', c: [1, 0], n: 'Parenting app', kind: 'Client product', m: [0,0,0,0,1,42,42,30,17,15,21,41], start: 4, top: 'phone',
+  { id: 'fam-app', who: "A parent with ten minutes", gap: "Plenty of advice, and no clear next step.", d: 'family', c: [1, 0], n: 'Parenting app', kind: 'Client product', m: [0,0,0,0,1,42,42,30,17,15,12,12], start: 4, top: 'phone',
     what: 'A mobile companion for parents of young children.', why: 'Parents need one clear next step, not another feed.', made: ['Onboarding led by an animated mascot', 'Learning pathways and progress', 'Support for several children in a family'] },
+  { id: 'fam-next', d: 'family', c: [2, 0], n: 'Under wraps', kind: 'Work in progress', m: [0,0,0,0,0,0,0,0,0,0,9,29], start: 10, top: 'covered', wip: true, hush: true,
+    what: 'Something new is going up here. It isn’t ready to show yet.', made: [] },
   { id: 'fam-brand', who: "A team choosing its brand", gap: "A logo on a slide doesn't show how a brand will feel.", d: 'family', c: [3, 1], n: 'Brand directions', kind: 'Client brand', m: [0,0,3,0,0,0,0,0,0,0,0,0], start: 2, top: 'swatch',
     what: 'Four brand directions shown side by side on real screens.', why: 'A brand is easier to choose when you can see it working.', made: ['A switchable showcase site', 'Logo and app explorations'] },
   { id: 'fam-web', who: "A parent at a computer", gap: "The help they needed had to work in a browser.", d: 'family', c: [0, 1], n: 'Parenting web app', kind: 'Client product', m: [0,0,12,6,7,6,29,7,1,0,0,0], start: 0, end: 8, top: 'browser',
@@ -65,8 +67,8 @@ export const BUILDINGS = [
 
   { id: 'kid-studio', who: "A team turning videos into lessons", gap: "Making every activity by hand is slow.", d: 'play', c: [1, 0], n: 'Creator studio', kind: 'Client tool', m: [0,0,2,0,0,0,0,0,0,30,13,8], start: 2, top: 'playbtn',
     what: 'Where a team turns videos into interactive lessons for kids.', why: 'Making activities by hand is slow. People should guide the AI, not repeat it.', made: ['A full interface rebuild in ten steps', 'AI-suggested activities a person can steer', 'New analytics'] },
-  { id: 'kid-brand', who: "A creator about to launch", gap: "They need a full set of assets, all on brand.", d: 'play', c: [2, 0], n: 'Creator brand kit', kind: 'Client tool', m: [0,0,0,0,0,0,0,0,0,0,15,15], start: 10, top: 'box',
-    what: 'Builds posts, media kits and a launch film for each creator.', why: 'Every creator needs a full set of assets, and a tool keeps them all on brand.', made: ['Templates that fill themselves in', 'A launch film rendered for each creator', 'Built in under a month'] },
+  { id: 'kid-brand', who: "A creator about to launch", gap: "They need a full set of assets, all on brand.", d: 'play', c: [2, 0], n: 'Creator brand kit', kind: 'Client tool', m: [0,0,0,0,0,0,0,0,0,0,15,15], start: 10, top: 'box', shut: true, note: 'Closed early. It was early, too. Now everyone’s building one.',
+    what: 'It built posts, media kits and a launch film for each creator.', why: 'Every creator needs a full set of assets, and a tool keeps them all on brand.', made: ['Templates that fill themselves in', 'A launch film rendered for each creator', 'Built in under a month'] },
   { id: 'kid-site', who: "A parent deciding in seconds", gap: "Is this app safe, and will my child enjoy it?", d: 'play', c: [0, 0], n: "Kids' app website", kind: 'Client site', m: [0,9,6,1,4,0,0,0,1,1,0,0], start: 1, top: 'sign',
     what: "A new marketing site for the kids' learning app.", why: 'Parents decide in seconds whether an app looks safe and fun.', made: ['A site the team can edit', 'A landing page for a coloring app', 'Animated sections'] },
   { id: 'kid-app', who: "A child who opens the app every day", gap: "Small faults get in the way of play.", d: 'play', c: [1, 1], n: "Kids' learning app", kind: 'Client product', m: [0,2,1,0,0,0,0,0,0,0,3,3], start: 1, top: 'star',
@@ -83,7 +85,7 @@ export const BUILDINGS = [
   { id: 'gr-factors', who: "Someone calculating a carbon footprint", gap: "Every figure needs a source they can trace.", d: 'green', c: [1, 1], n: 'Emission factors', kind: 'Client data', m: [0,0,0,0,4,9,2,0,0,0,0,0], start: 4, top: 'chimney',
     what: 'A searchable database for calculating emissions.', why: 'Every carbon figure depends on a factor someone can trace.', made: ['AI extraction from documents', 'Review before anything is saved'] },
 
-  { id: 'w-trip', who: "A traveller mid-trip", gap: "Plans change on the road, usually with only a phone to hand.", d: 'works', c: [0, 0], n: 'Trip planner', kind: 'Personal project', m: [0,0,19,6,0,0,0,0,0,0,0,0], start: 2, top: 'plane',
+  { id: 'w-trip', who: "A traveller mid-trip", gap: "Plans change on the road, usually with only a phone to hand.", d: 'works', c: [0, 0], n: 'Trip planner', kind: 'Work in progress', m: [0,0,19,6,0,0,0,0,0,0,0,0], start: 2, top: 'plane', wip: true, note: 'The scaffolding is up because this one isn’t finished.',
     what: 'Travel plans on a map, day by day.', why: 'Plans change on the road, so the plan had to be easy to change from a phone.', made: ['Three real trips', 'Plans written in plain text'] },
   { id: 'w-members', who: "An invited guest", gap: "They had to trust a network before it had any members.", d: 'works', c: [1, 0], n: 'Private members network', kind: 'Client site', m: [0,0,0,0,0,0,0,0,11,6,0,0], start: 8, top: 'people',
     what: 'A cinematic site for an invitation-only compliance network.', why: 'The site had to feel like an institution before it had any members.', made: ['One mark that travels through every section', 'An invitation request flow'] },
@@ -99,7 +101,7 @@ export const BUILDINGS = [
     what: 'Speakers add a photo and get a ready-to-post card.', why: 'Every speaker can share the event, without a designer in the loop.', made: ["Photos never leave the guest's device"] },
   { id: 'w-workout', who: "Me, at the gym", gap: "I wanted one simple place to plan and track workouts.", d: 'works', c: [0, 2], n: 'Workout planner', kind: 'Personal project', m: [0,0,3,0,0,0,0,0,0,0,0,0], start: 1, top: 'dumbbell',
     what: 'A small app for planning and tracking workouts.', why: 'Made for personal use.', made: ['Daily workouts and history'] },
-  { id: 'w-logos', who: "A brand with a flat logo", gap: "3D motion used to need a 3D artist.", d: 'works', c: [1, 2], n: '3D logo headers', kind: 'Experiment', m: [0,0,0,0,0,0,0,0,0,0,0,0], start: 1, top: 'knot',
+  { id: 'w-logos', who: "A brand with a flat logo", gap: "3D motion used to need a 3D artist.", d: 'works', c: [1, 2], n: '3D logo headers', kind: 'Experiment', m: [0,0,0,0,0,0,0,0,0,0,0,0], start: 1, top: 'knot', note: 'My first 3D pieces were Claude artifacts. This small tool came next, so a new one took an upload instead of a new build.',
     what: 'Turns a flat logo into a 3D animation for the web.', why: 'Motion that used to need a 3D artist could be a small tool.', made: ['Upload a logo and embed the result', 'Made in direct commits, with no pull requests'] },
   { id: 'p-next', d: 'works', c: [2, 2], plot: true, open: true, start: 11, n: 'The open plot', kind: 'Free for 2027',
     what: 'The last empty plot in the city.', why: 'Every year needs room for something nobody has planned yet.', made: ['Nothing yet'] },
@@ -114,6 +116,7 @@ export const LINES = [
   { id: 'l4', color: '#2f9e6b', n: 'Grounded AI', t: 'AI tied to real sources, with a person making the call.', s: ['footshorts', 'daily', 'kid-studio', 'gr-factors', 'gr-agents', 'gr-filings'] },
   { id: 'l5', color: '#8b6be8', n: 'Working with agents', t: 'First agents helped build the products. Then the products were built for agents.', s: ['press', 'engine', 'shade', 'taskflow', 'kid-brand', 'gr-agents'] },
   { id: 'l6', color: '#8a5a3c', n: 'Ship, learn, remove', t: 'Five things were built, taught something, and came down.', s: ['p-composer', 'p-diorama', 'p-cms', 'fam-web', 'fam-embed'] },
+  { id: 'l7', color: '#1fa3a3', n: 'Into 3D', t: 'It started with 3D pieces made as Claude artifacts. Then I built a small tool to make more of them. In December 2026, Claude launched 3D Builds, which turns a description into a 3D model.', s: ['w-logos', 'w-gate', 'vizf1'] },
 ];
 
 export const CABLES = ['vizmaya', 'footshorts', 'vizf1', 'viznba', 'daily', 'press', 'editor', 'food', 'travel', 'gr-content'];
@@ -129,6 +132,7 @@ export const TOUR = [
   { m: 8, b: 'gr-agents', line: 'l4', k: 'August', t: 'Building fast needs a gate', x: 'When making gets quick, checking matters more. These agents work through a sustainability report in eight phases, and a person approves every one.' },
   { m: 10, b: 'press', az: -1.2, line: 'l5', k: 'October', t: 'Then the builders got a brief', x: 'Here, an AI agent writes a whole interactive story from a brief. My part is writing a good brief, and checking what comes back.' },
   { m: 12, b: 'fam-embed', line: 'l6', k: 'What came down', t: 'Five plots are empty on purpose', x: 'This one held 45 merged pull requests before it closed in September. Building end to end also means knowing what to take down.' },
+  { m: 12, b: 'w-logos', line: 'l7', k: 'What came early', t: 'Sometimes the tools catch up', x: 'My first 3D pieces were Claude artifacts. In February I built this small tool to make more of them. By December, Claude had launched 3D Builds, which turns a description into a 3D model.' },
   { m: 12, b: 'p-next', k: 'What comes next', t: 'One plot is still open', x: 'Nothing is planned here yet. What should we build on it?' },
   { m: 12, k: 'December 2026', t: 'And just like that, a city.', end: true, x: 'At the beginning of the year, I was a designer moving into code.', q: 'Somewhere along the way, I stopped thinking of designing and building as two different things.', bye: 'See you in 2027.' },
 ];

@@ -91,5 +91,6 @@ export const GLASS = `{
   vec3 frame=mix(body,vec3(.97,.97,.94),.58)*(.8+.3*smoothstep(.0,.09,f.y)*step(f.y,.5));
   skin=mix(frame,glass,win)*mix(.86,1.06,smoothstep(-.4,.8,dot(n,vec3(.55,.2,.62))))*mix(1.,.8,(1.-smoothstep(0.,2.2,vWp.y)));
   float cell=h1(vec3(floor(c.x*.5)+uSeed*17.,row,uSeed)),on=step(.5,cell)*(.45+.55*fract(cell*7.));lamp=mix(vec3(1.,.72,.3),vec3(1.,.9,.62),fract(cell*13.))*win*on*mix(.7,mix(.34,1.05,1.-deep)*mix(.6,1.,f.y)+.25*blind,fine)*.95; // lamps inside, room by room
+  if(uShut>.5){float one=win*step(.9,n.z)*step(abs(col-1.),.1)*step(abs(row-3.),.1);skin=mix(skin*vec3(.34,.35,.38),vec3(1.05,.72,.3),one);lamp=vec3(1.,.66,.24)*one*.9;} // closed: one light left on
   skin=clamp(skin,0.,2.);
   diffuseColor.rgb=skin*mix(.6,.75,uNight);}`;

@@ -7,6 +7,7 @@ import { useEnv } from './craft.js';
 import { VENUES } from './venues.js';
 import { STUDIO } from './studio.js';
 import { EVERYDAY } from './everyday.js';
+import { covered } from './works.js';
 export function makeTops({ G, mesh, group, mat, WHITE, INK, env }) {
   useEnv(env);
   const H = Math.PI / 2;
@@ -18,6 +19,6 @@ export function makeTops({ G, mesh, group, mat, WHITE, INK, env }) {
     balloon: () => makeBalloon({ mesh, group }),
     lens: () => makeLens({ mesh, group }),
   };
-  Object.assign(pieces, VENUES, STUDIO, EVERYDAY);
+  Object.assign(pieces, VENUES, STUDIO, EVERYDAY, { covered });
   return Object.fromEntries(Object.entries(pieces).map(([k, f]) => [k, (b) => animate(k, f(b), { mesh, G })])); // every piece comes with its own motion, `tick(seconds)`
 }

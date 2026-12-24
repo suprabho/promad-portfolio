@@ -6,7 +6,7 @@ import * as T from './vendor/three.module.min.js';
 import { LENS } from './props.js';
 const H = Math.PI / 2, TAU = Math.PI * 2, { sin, cos, abs, max, min, floor, exp, PI } = Math;
 const fr = (x) => x - floor(x), ease = (x) => ((x = min(1, max(0, x))), x * x * (3 - 2 * x)), hump = (x) => (x > 0 && x < 1 ? 4 * x * (1 - x) : 0), pop = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2);
-export const HEADROOM = { ball: 6, dish: 4.4, globe: 4.6, balloon: 5.6, lens: 3.4, track: 3.2, plane: 4.6, dome: 5.4, crane: 5.6, clock: 4.8, star: 4.1, leaf: 4.5, flag: 5.1, chimney: 5, hex: 4.3, check: 3.9, phone: 4, billboard: 4, sign: 3.3, robot: 4, knot: 4.6, speaker: 3.7, playbtn: 4.2, box: 4.3, paper: 4.2, bowl: 4.6, dumbbell: 4.4, stadium: 3.1, vinyl: 3.6, people: 3.3, press: 3.3, gate: 3.3, frame: 3.6, swatch: 3.7, book: 3 }; // room for the name above pieces that reach up
+export const HEADROOM = { ball: 6, covered: 3.6, dish: 4.4, globe: 4.6, balloon: 5.6, lens: 3.4, track: 3.2, plane: 4.6, dome: 5.4, crane: 5.6, clock: 4.8, star: 4.1, leaf: 4.5, flag: 5.1, chimney: 5, hex: 4.3, check: 3.9, phone: 4, billboard: 4, sign: 3.3, robot: 4, knot: 4.6, speaker: 3.7, playbtn: 4.2, box: 4.3, paper: 4.2, bowl: 4.6, dumbbell: 4.4, stadium: 3.1, vinyl: 3.6, people: 3.3, press: 3.3, gate: 3.3, frame: 3.6, swatch: 3.7, book: 3 }; // room for the name above pieces that reach up
 
 const REST = { check: 4.2, paper: 4.4, phone: 2, browser: 1, box: 2.6, hex: 0.2, gate: 0, frame: 2.6, crane: 1, robot: 1, press: 1, playbtn: 1, people: 1, plane: 0.6, bowl: 1, star: 0.4 }; // the pose to hold when motion is switched off
 

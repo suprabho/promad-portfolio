@@ -40,7 +40,7 @@ for (const l of LINES) {
   for (const [id, d] of Object.entries(DISTRICTS)) {
     const s = el('section'); s.style.setProperty('--c', d.color); s.append(el('h3', { textContent: d.name }), el('p', { textContent: d.note }));
     for (const b of BUILDINGS.filter((x) => x.d === id).sort((a, c) => c.total - a.total))
-      s.append(el('button', { onclick: () => { $('list').close(); endTour(); if (S.t < b.start + 1) setT(12); pick(b); } }, b.n, el('span', { textContent: b.open ? 'Open' : b.plot ? 'Retired' : b.total || 'Commits only' })));
+      s.append(el('button', { onclick: () => { $('list').close(); endTour(); if (S.t < b.start + 1) setT(12); pick(b); } }, b.n, el('span', { textContent: b.open ? 'Open' : b.plot ? 'Retired' : b.wip ? `${b.total} so far` : b.total || 'Commits only' })));
     cols.append(s);
   }
   $('list').append(close, box);
@@ -64,10 +64,11 @@ function pick(b, quiet) {
     card(d.color, `${b.kind}, ${d.name}`, b.n,
       b.who && el('p', { className: 'who' }, el('b', { textContent: 'For ' + b.who[0].toLowerCase() + b.who.slice(1) }), el('span', { textContent: b.gap })),
       el('p', { textContent: b.what }),
-      !b.who && el('p', { className: 'why', textContent: b.why }),
+      b.note && el('p', { className: 'note' }, ...(b.wip || b.shut ? [icon(b.wip ? 'hat' : 'bulb')] : []), b.note),
+      !b.who && b.why && el('p', { className: 'why', textContent: b.why }),
       b.total > 0 && spark(b),
       b.total > 0 && el('small', {}, el('span', { textContent: 'Jan' }), el('span', { textContent: `${b.total} merged pull requests` }), el('span', { textContent: 'Dec' })),
-      el('ul', {}, ...b.made.map((t) => el('li', { textContent: t }))));
+      b.made.length > 0 && el('ul', {}, ...b.made.map((t) => el('li', { textContent: t }))));
   }
   city?.fly(b); S.dirty = true;
 }
