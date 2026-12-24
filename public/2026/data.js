@@ -32,11 +32,11 @@ export const BUILDINGS = [
     what: 'The control room where stories are edited and published.', why: 'One admin for every publication, instead of one each.', made: ['A visual canvas editor', 'Share-card tools', 'Roles and permissions per publication'] },
   { id: 'food', who: "A curious cook", gap: "Recipes rarely say where a dish came from.", d: 'stories', c: [3, 2], n: 'Food stories', kind: 'Experiment', m: [0,0,0,0,0,0,4,1,0,0,0,0], start: 6, top: 'bowl',
     what: 'Dishes, ingredients and their history, plus a meal planner.', why: 'A test of whether the engine could leave news and sport behind.', made: ['An explorer over real recipe data', 'Ingredient timelines checked by a person'] },
-  { id: 'travel', who: "A traveller back home", gap: "The photos are saved, but the trip isn't told.", d: 'stories', c: [0, 3], n: 'Travel stories', kind: 'Experiment', m: [0,0,0,0,0,0,0,4,0,1,0,0], start: 7, top: 'balloon',
+  { id: 'travel', who: "A traveller back home", gap: "The photos are saved, but the trip isn't told.", d: 'stories', c: [2, 3], n: 'Travel stories', kind: 'Work in progress', m: [0,0,0,0,0,0,0,4,0,1,0,0], start: 7, top: 'balloon', wip: true, note: 'The scaffolding is up because this one isn’t finished.',
     what: 'A trip retold as a journey map and a scrapbook.', why: 'The same tools that explain economies can hold a personal memory.', made: ['A map of each day', 'A scrapbook story from trip photos'] },
   { id: 'p-composer', d: 'stories', c: [1, 3], plot: true, start: 11, n: 'The story composer', kind: 'Retired in December',
     what: 'A step-by-step tool that turned sources into finished stories.', why: 'Agent-written stories did the same job with far less machinery, so it was taken out.', made: ['Built in June', 'Retired in December'] },
-  { id: 'p-diorama', d: 'stories', c: [2, 3], plot: true, start: 9, n: 'The diorama format', kind: 'Retired in October',
+  { id: 'p-diorama', d: 'stories', c: [0, 3], plot: true, start: 9, n: 'The diorama format', kind: 'Retired in October',
     what: 'A story format laid out like a miniature stage.', why: 'It was offered to authors for less than a week, then withdrawn.', made: ['Added on 21 October', 'Withdrawn on 27 October'] },
 
   { id: 'aura', who: "A designer who needs a background", gap: "Good motion usually takes a specialist.", d: 'studio', c: [0, 0], n: 'Aura', kind: 'Background studio', m: [0,4,10,1,1,6,0,3,12,4,0,7], start: 0, top: 'dome', sky: true,
@@ -85,7 +85,7 @@ export const BUILDINGS = [
   { id: 'gr-factors', who: "Someone calculating a carbon footprint", gap: "Every figure needs a source they can trace.", d: 'green', c: [1, 1], n: 'Emission factors', kind: 'Client data', m: [0,0,0,0,4,9,2,0,0,0,0,0], start: 4, top: 'chimney',
     what: 'A searchable database for calculating emissions.', why: 'Every carbon figure depends on a factor someone can trace.', made: ['AI extraction from documents', 'Review before anything is saved'] },
 
-  { id: 'w-trip', who: "A traveller mid-trip", gap: "Plans change on the road, usually with only a phone to hand.", d: 'works', c: [0, 0], n: 'Trip planner', kind: 'Work in progress', m: [0,0,19,6,0,0,0,0,0,0,0,0], start: 2, top: 'plane', wip: true, note: 'The scaffolding is up because this one isn’t finished.',
+  { id: 'w-trip', who: "A traveller mid-trip", gap: "Plans change on the road, usually with only a phone to hand.", d: 'works', c: [0, 0], n: 'Trip planner', kind: 'Personal project', m: [0,0,19,6,0,0,0,0,0,0,0,0], start: 2, top: 'plane',
     what: 'Travel plans on a map, day by day.', why: 'Plans change on the road, so the plan had to be easy to change from a phone.', made: ['Three real trips', 'Plans written in plain text'] },
   { id: 'w-members', who: "An invited guest", gap: "They had to trust a network before it had any members.", d: 'works', c: [1, 0], n: 'Private members network', kind: 'Client site', m: [0,0,0,0,0,0,0,0,11,6,0,0], start: 8, top: 'people',
     what: 'A cinematic site for an invitation-only compliance network.', why: 'The site had to feel like an institution before it had any members.', made: ['One mark that travels through every section', 'An invitation request flow'] },
@@ -105,7 +105,7 @@ export const BUILDINGS = [
     what: 'Turns a flat logo into a 3D animation for the web.', why: 'Motion that used to need a 3D artist could be a small tool.', made: ['Upload a logo and embed the result', 'Made in direct commits, with no pull requests'] },
   { id: 'p-next', d: 'works', c: [2, 2], plot: true, open: true, start: 11, n: 'The open plot', kind: 'Free for 2027',
     what: 'The last empty plot in the city.', why: 'Every year needs room for something nobody has planned yet.', made: ['Nothing yet'] },
-  { id: 'w-gate', who: "Someone checking a gate design", gap: "The model only opened in engineering software.", d: 'works', c: [3, 2], n: 'Gate viewer', kind: 'Experiment', m: [0,0,0,0,0,0,0,0,0,0,0,0], start: 1, top: 'gate',
+  { id: 'w-gate', who: "Someone checking a gate design", gap: "The model only opened in engineering software.", d: 'works', c: [3, 2], n: 'Gate viewer', kind: 'Experiment', m: [0,0,0,0,0,0,0,0,0,0,0,0], start: 1, top: 'gate', note: 'The second small 3D tool I built in February, right after 3D logo headers.',
     what: 'An engineering model of a sliding gate, moving in the browser.', why: 'So anyone can inspect the design without engineering software.', made: ['A converter from engineering files', 'Made in direct commits, with no pull requests'] },
 ];
 
@@ -116,7 +116,7 @@ export const LINES = [
   { id: 'l4', color: '#2f9e6b', n: 'Grounded AI', t: 'AI tied to real sources, with a person making the call.', s: ['footshorts', 'daily', 'kid-studio', 'gr-factors', 'gr-agents', 'gr-filings'] },
   { id: 'l5', color: '#8b6be8', n: 'Working with agents', t: 'First agents helped build the products. Then the products were built for agents.', s: ['press', 'engine', 'shade', 'taskflow', 'kid-brand', 'gr-agents'] },
   { id: 'l6', color: '#8a5a3c', n: 'Ship, learn, remove', t: 'Five things were built, taught something, and came down.', s: ['p-composer', 'p-diorama', 'p-cms', 'fam-web', 'fam-embed'] },
-  { id: 'l7', color: '#1fa3a3', n: 'Into 3D', t: 'It started with 3D pieces made as Claude artifacts. Then I built a small tool to make more of them. In December 2026, Claude launched 3D Builds, which turns a description into a 3D model.', s: ['w-logos', 'w-gate', 'vizf1'] },
+  { id: 'l7', color: '#1fa3a3', n: 'Into 3D', t: 'It started with 3D pieces made as Claude artifacts. Then I built two small tools: one for logos, one for engineering models. In December 2026, Claude launched 3D Builds, which turns a description into a 3D model.', s: ['w-logos', 'w-gate', 'vizf1'] },
 ];
 
 export const CABLES = ['vizmaya', 'footshorts', 'vizf1', 'viznba', 'daily', 'press', 'editor', 'food', 'travel', 'gr-content'];
@@ -132,7 +132,7 @@ export const TOUR = [
   { m: 8, b: 'gr-agents', line: 'l4', k: 'August', t: 'Building fast needs a gate', x: 'When making gets quick, checking matters more. These agents work through a sustainability report in eight phases, and a person approves every one.' },
   { m: 10, b: 'press', az: -1.2, line: 'l5', k: 'October', t: 'Then the builders got a brief', x: 'Here, an AI agent writes a whole interactive story from a brief. My part is writing a good brief, and checking what comes back.' },
   { m: 12, b: 'fam-embed', line: 'l6', k: 'What came down', t: 'Five plots are empty on purpose', x: 'This one held 45 merged pull requests before it closed in September. Building end to end also means knowing what to take down.' },
-  { m: 12, b: 'w-logos', line: 'l7', k: 'What came early', t: 'Sometimes the tools catch up', x: 'My first 3D pieces were Claude artifacts. In February I built this small tool to make more of them. By December, Claude had launched 3D Builds, which turns a description into a 3D model.' },
+  { m: 12, b: 'w-logos', line: 'l7', k: 'What came early', t: 'Sometimes the tools catch up', x: 'My first 3D pieces were Claude artifacts. In February I built two small tools to take it further: one turns a logo into 3D motion, the other opens an engineering model in the browser. By December, Claude had launched 3D Builds, which turns a description into a 3D model.' },
   { m: 12, b: 'p-next', k: 'What comes next', t: 'One plot is still open', x: 'Nothing is planned here yet. What should we build on it?' },
   { m: 12, k: 'December 2026', t: 'And just like that, a city.', end: true, x: 'At the beginning of the year, I was a designer moving into code.', q: 'Somewhere along the way, I stopped thinking of designing and building as two different things.', bye: 'See you in 2027.' },
 ];
