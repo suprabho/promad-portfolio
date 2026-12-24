@@ -4,12 +4,12 @@ export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', '
 export const PER_FLOOR = 3;
 
 export const DISTRICTS = {
-  stories: { name: 'Story Quarter', note: 'A data-storytelling engine and the publications that run on it', color: '#ff5a36', at: [0, 0], size: [4, 4] },
-  studio: { name: 'Studio Row', note: "Promad's own products and tools", color: '#ede23d', at: [4, 0], size: [3, 4] },
-  family: { name: 'Family Park', note: 'A parenting app, built with a client team', color: '#f26fa6', at: [0, 4], size: [4, 2], client: true },
-  play: { name: 'Playground', note: "A kids' learning app and the tools behind it", color: '#3e7bfa', at: [4, 4], size: [3, 2], client: true },
-  works: { name: 'The Workshops', note: 'Client sites, pitches and experiments', color: '#8b6be8', at: [0, 6], size: [4, 3] },
-  green: { name: 'Green Mile', note: 'A sustainability reporting and learning platform', color: '#2f9e6b', at: [4, 6], size: [3, 3], client: true },
+  stories: { name: 'Story Quarter', note: 'Where data becomes stories. Home to a storytelling engine and the publications it powers.', color: '#ff5a36', at: [0, 0], size: [4, 4] },
+  studio: { name: 'Studio Row', note: 'The tools we build at Promad, for ourselves and for anyone who can use them.', color: '#ede23d', at: [4, 0], size: [3, 4] },
+  family: { name: 'Family Park', note: 'A little corner of the city dedicated to the wonderfully complicated business of parenting. Built with a client team.', color: '#f26fa6', at: [0, 4], size: [4, 2], client: true },
+  play: { name: 'Playground', note: 'Where kids come to learn and we get to play. Built with a client team.', color: '#3e7bfa', at: [4, 4], size: [3, 2], client: true },
+  works: { name: 'The Workshops', note: 'Client projects, pitches, prototypes and the occasional rabbit hole.', color: '#8b6be8', at: [0, 6], size: [4, 3] },
+  green: { name: 'Green Mile', note: 'Where we make the complicated world of sustainability reporting a little easier to navigate. Built with a client team.', color: '#2f9e6b', at: [4, 6], size: [3, 3], client: true },
 };
 
 // d: district, c: [column, row] inside it, start: first month with work, end: month it was retired, top: roof piece, who: the kind of person it serves, gap: what was in their way
@@ -121,14 +121,14 @@ export const CABLES = ['vizmaya', 'footshorts', 'vizf1', 'viznba', 'daily', 'pre
 // The story. m: how much of the year has been built at this point (0 is bare ground, 12 is all of it), b: building to visit,
 // line: theme line to light, az: angle to look from when the usual one is blocked. The months in between play as the visitor arrives.
 export const TOUR = [
-  { m: 0, k: 'January 2026', t: 'Why is my year a city?', x: 'I have been a designer since 2016. 2026 was the first year I worked mostly in code, so I spent it building. This is where it all went: 1,499 finished pieces of work, with a floor for every three.' },
-  { m: 3, b: 'aura', k: 'January to March', t: 'It began with small buildings', x: 'A portfolio, a trip planner, and Aura, a tool that paints animated skies. A design usually gets handed over for someone else to build. These went from design to code to live without leaving my desk.' },
+  { m: 0, k: 'January 2026', t: 'I gave every project an address', x: 'I have been a designer since 2016. 2026 was the first year I worked mostly in code. This is the empty ground on day one. Each project gets a building, and every three merged pull requests add a floor.' },
+  { m: 3, b: 'aura', k: 'January to March', t: 'The first few addresses', x: 'A portfolio, a trip planner, and Aura, a tool that paints animated skies. A design usually gets handed over for someone else to build. These went from design to code to live without leaving my desk.' },
   { m: 5, b: 'engine', line: 'l1', k: 'May', t: 'Then I built a power station', x: 'I pulled the maps, charts and motion out of one site and turned them into an engine that every new publication plugs into. A design system gives you parts to draw with. These parts run.' },
-  { m: 6, b: 'footshorts', k: 'June', t: 'Everything went up at once', x: '313 pieces of work landed in June, the busiest month of the year. 79 of them went into this football app, around the World Cup. Designing it and building it had become one job.' },
+  { m: 6, b: 'footshorts', k: 'June', t: 'Everything went up at once', x: '313 pull requests merged in June, the busiest month of the year. 79 of them went into this football app, around the World Cup. Designing it and building it had become one job.' },
   { m: 7, b: 'fam-app', k: 'July', t: 'Every building is for someone', x: 'This one is for parents who need one clear next step, not another feed. I worked on it with a client’s team, in the design and in the code. Their name stays off the door.' },
   { m: 8, b: 'gr-agents', line: 'l4', k: 'August', t: 'Building fast needs a gate', x: 'When making gets quick, checking matters more. These agents work through a sustainability report in eight phases, and a person approves every one.' },
   { m: 10, b: 'press', az: -1.2, line: 'l5', k: 'October', t: 'Then the builders got a brief', x: 'Here, an AI agent writes a whole interactive story from a brief. My part is writing a good brief, and checking what comes back.' },
-  { m: 12, b: 'fam-embed', line: 'l6', k: 'What came down', t: 'Five plots are empty on purpose', x: 'This one held 45 pieces of work before it closed in September. Building end to end also means knowing what to take down.' },
-  { m: 12, k: 'December', t: 'That’s a wrap', x: 'My work used to end closer to the design. This year it ran all the way through: design, code and launch. That was my year of building, and this is the city it left behind.' },
-  { m: 12, b: 'p-next', k: '2027', t: 'One plot is still open', x: 'Nothing is planned here yet. What should we build on it?' },
+  { m: 12, b: 'fam-embed', line: 'l6', k: 'What came down', t: 'Five plots are empty on purpose', x: 'This one held 45 merged pull requests before it closed in September. Building end to end also means knowing what to take down.' },
+  { m: 12, b: 'p-next', k: 'What comes next', t: 'One plot is still open', x: 'Nothing is planned here yet. What should we build on it?' },
+  { m: 12, k: 'December 2026', t: 'And just like that, a city.', end: true, x: 'At the beginning of the year, I was a designer moving into code.', q: 'Somewhere along the way, I stopped thinking of designing and building as two different things.', bye: 'See you in 2027.' },
 ];

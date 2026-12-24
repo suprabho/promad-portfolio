@@ -21,7 +21,7 @@ const PRIZE = []; for (let i = 1; i < 12; i++) PRIZE[i] = busiest(i).find((b) =>
 const SITE = 96, W0 = 9, FLOOR = 0.62, BASE = 1.5, REACH = 10.5, PERFECT = 0.45, THIN = 6.5;
 const tall = (i) => Math.max(0.62, TOTAL[i] / 46);
 
-export function makeGame({ S, $, el, icon, city, calm, setT, build, pick, hideCard, tour, leaveStop, stopCity }) {
+export function makeGame({ S, $, share, el, icon, city, calm, setT, build, pick, hideCard, tour, leaveStop, stopCity }) {
   const { cam, ctl, canvas, R } = city; const O = new T.Object3D(); let C, mesh, group, stone, wallMat, tops, earth, site, tower, garden, loose, rope, hook;
   const phone = () => innerWidth <= 700, INK = '#2b2727';
 
@@ -135,7 +135,7 @@ export function makeGame({ S, $, el, icon, city, calm, setT, build, pick, hideCa
       for (const [n, f] of [392, 523, 659].entries()) note(f, 0.5, 'triangle', 0.05, n * 0.12);
     }
     const names = more && !stay ? (more.m - s.m > 1 ? MONTHS : FULL).slice(s.m, more.m) : [];
-    tour(k, { kept: mine_, crane: names.length > 0, step: `${i + 1} of 12 months`, label: names.length ? 'Stack ' + names.join(' and ') : more ? 'Next' : 'Wrap the year',
+    tour(k, { kept: mine_, crane: names.length > 0, step: `${i + 1} of 12 months`, label: names.length ? 'Stack ' + names.join(' and ') : more ? 'Next' : 'See your score',
       go: () => { if (performance.now() - opened < 700) return; stay ? visit(k + 1) : more ? resume() : (leaveStop(), finish(true)); } }); // the short wait ignores a tap meant for the crane
   }
   function resume() { leaveStop(); enter(); setMode('play'); canvas.focus({ preventScroll: true }); paintBars(); city.shift(); bars[i].classList.remove('now'); bars[i + 1].classList.add('now'); say(`${FULL[i + 1]} is next`); wait = 1.5; }
@@ -185,10 +185,10 @@ export function makeGame({ S, $, el, icon, city, calm, setT, build, pick, hideCa
   function over() {
     const { score, record, prizes: n, lost } = result, share = score / ALL;
     const title = share > 0.93 ? 'Almost nothing lost' : share > 0.6 ? 'The year is standing' : 'Thin, but standing';
-    const copy = act('Copy score', async () => { const t = `"My year of building, wrapped": I kept ${num(score)} of ${num(ALL)} pieces of work and won ${n} of 11 landmarks.`; try { await navigator.clipboard.writeText(t); copy.lastChild.textContent = 'Copied'; } catch { copy.lastChild.textContent = 'Copying is blocked here'; } }, false, 'copy');
+    const send = act('Share the city', () => share(`A year in code. A city in hindsight. I stacked ${num(score)} of ${num(ALL)} merged pull requests and won ${n} of 11 landmarks.`, send), false, 'share');
     panel(COLOR[11], record ? 'Your best so far' : `Your best is ${num(saved.best)}`, title, leave, el('div', { className: 'big', textContent: num(score) }),
-      el('p', { textContent: `of ${num(ALL)} pieces of work kept, with ${n} of 11 landmarks won.${lost ? ` ${lost} ${lost === 1 ? 'month' : 'months'} went over the side.` : ''}` }), el('p', { textContent: 'Tap a month below to see what was built.' }),
-      el('div', { className: 'acts' }, act('Explore the city', () => explore(), true), act('Stack again', () => play(false), false, 'again'), copy));
+      el('p', { textContent: `of ${num(ALL)} merged pull requests kept, with ${n} of 11 landmarks won.${lost ? ` ${lost} ${lost === 1 ? 'month' : 'months'} went over the side.` : ''}` }), el('p', { textContent: 'Tap a month below to see what was built.' }),
+      el('div', { className: 'acts' }, act('Explore the city', () => explore(), true), act('Stack again', () => play(false), false, 'again'), send));
   }
   /* the city has a new look: put the same tower and landmarks back on a new site */
   function relook() {

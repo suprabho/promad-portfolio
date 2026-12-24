@@ -36,7 +36,7 @@ for (const l of LINES) {
 {
   const box = el('div'), cols = el('div', { className: 'cols' });
   const close = el('button', { className: 'close', onclick: () => $('list').close() }, icon('x')); close.setAttribute('aria-label', 'Close');
-  box.append(el('h2', { textContent: 'Every project in the city' }), el('div', { textContent: 'The number is merged pull requests in 2026. Each one is counted once, in the project it changed most.' }), cols);
+  box.append(el('h2', { textContent: 'The city directory' }), el('div', {}, el('b', { textContent: 'Behind the buildings. ' }), 'Every number represents a pull request merged in 2026. Each is counted once, against the project it changed most.'), cols);
   for (const [id, d] of Object.entries(DISTRICTS)) {
     const s = el('section'); s.style.setProperty('--c', d.color); s.append(el('h3', { textContent: d.name }), el('p', { textContent: d.note }));
     for (const b of BUILDINGS.filter((x) => x.d === id).sort((a, c) => c.total - a.total))
@@ -51,9 +51,9 @@ $('list').onclick = (e) => { if (e.target === $('list')) $('list').close(); };
 function card(color, kind, title, ...body) {
   const c = $('card'); c.style.setProperty('--c', color);
   const x = el('button', { className: 'close', onclick: () => { endTour(); pickLine(null); pick(null); } }, icon('x')); x.setAttribute('aria-label', 'Close');
-  c.replaceChildren(x, el('p', { className: 'kind', textContent: kind }), el('h2', { textContent: title }), ...body.filter(Boolean)); c.hidden = false; c.scrollTop = 0; document.body.classList.add('open');
+  c.replaceChildren(x, el('p', { className: 'kind', textContent: kind }), el('h2', { textContent: title }), ...body.filter(Boolean)); c.className = ''; c.hidden = false; c.scrollTop = 0; document.body.classList.add('open');
 }
-const hideCard = () => { $('card').hidden = true; document.body.classList.remove('open'); };
+const hideCard = () => { $('card').hidden = true; $('card').className = ''; document.body.classList.remove('open'); };
 const spark = (b) => { const s = el('div', { className: 'spark' }), h = Math.max(...b.m); b.m.forEach((v) => { const i = el('i'); i.style.setProperty('--h', v / h); s.append(i); }); return s; };
 
 function pick(b, quiet) {
@@ -85,6 +85,19 @@ function pickLine(l, quiet) {
   city?.home();
 }
 
+/* ---------- the ending: December's numbers, and a way to see it again or pass it on ---------- */
+const facts = () => el('div', { className: 'facts' }, ...[[sum(TOTAL).toLocaleString('en-US'), 'merged pull requests'], [12, 'months'], [Object.keys(DISTRICTS).length, 'neighbourhoods']].map(([n, t]) => el('div', {}, el('b', { textContent: n }), t)));
+async function share(text, button) {
+  const url = document.querySelector('link[rel=canonical]')?.href, words = button.lastChild; // only the page on the website has an address to pass on
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) try { return await navigator.share({ text, url }); } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url ? `${text} ${url}` : text); words.textContent = 'Copied, ready to paste'; } catch { words.textContent = 'Copying is blocked here'; }
+}
+function encore() {
+  const send = el('button', { onclick: () => share(`A year in code. A city in hindsight. ${sum(TOTAL).toLocaleString('en-US')} merged pull requests, as a city you can walk around.`, send) }, icon('share'), el('span', { textContent: 'Share the city' }));
+  return el('div', { className: 'acts' }, el('button', { onclick: () => $('play').click() }, icon('again'), el('span', { textContent: 'Replay the year' })), send);
+}
+S.arrived = () => { if (S.mode === 'city') tour(TOUR.length - 1); }; // the year has played through to December
+
 /* ---------- the story: read straight through, or told between drops by the game, which passes `run` ---------- */
 function tour(i, run) {
   S.tour = i; S.run = !!run; const s = TOUR[i], b = s.b ? byId[s.b] : null, last = i === TOUR.length - 1, from = i ? TOUR[i - 1].m : 0; stop(); setT(s.m); city?.grow();
@@ -92,8 +105,10 @@ function tour(i, run) {
   const prev = el('button', { onclick: () => tour(i - 1), disabled: !i }, icon('prev')); prev.setAttribute('aria-label', 'Back');
   const next = el('button', { className: 'main', onclick: run ? run.go : () => (last ? (endTour(), hideCard(), city?.home()) : tour(i + 1)) }, run ? run.label : last ? 'Explore the city' : 'Next', icon(run?.crane ? 'crane' : 'next'));
   S.sel = b;
-  card(b ? b.color : 'var(--acc)', s.k, s.t, el('p', { textContent: s.x }), run?.kept && el('p', { className: 'kept', textContent: run.kept }),
+  card(b ? b.color : 'var(--acc)', s.k, s.t, s.end && facts(), el('p', { textContent: s.x }), s.q && el('p', { className: 'quote', textContent: s.q }), s.bye && el('p', { textContent: s.bye }), run?.kept && el('p', { className: 'kept', textContent: run.kept }),
+    s.end && !run && encore(),
     el('div', { className: 'go' }, ...(run ? [] : [prev]), el('span', { textContent: run ? run.step : `${i + 1} of ${TOUR.length}` }), next));
+  if (s.end) $('card').className = 'end';
   if (run) { $('card').querySelector('.close').remove(); next.focus({ preventScroll: true }); }
   b ? city?.fly(b, s.az ?? (innerWidth < 700 ? 0.42 : 0.92)) : city?.home(); S.dirty = true;
   if (city && !calm && s.m > from) { S.goal = s.m; S.rate = (s.m - from) / 2.2; setT(from); } // the months in between build as you arrive
@@ -142,15 +157,15 @@ setT(12);
 const veil = $('loader'), painted = () => new Promise((r) => { const t = setTimeout(r, 300); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); })); }); // the timer is for a tab in the background, which draws no frames
 const say = (words) => { veil.querySelector('p').textContent = words; veil.classList.remove('done'); return painted(); };
 const reveal = async () => { await painted(); await painted(); await painted(); veil.classList.add('done'); }; // by now the first frames are on screen
-await say('Raising the buildings');
-try { city = makeCity({ S, $, calm, sum, clamp, byId, setT, stop, pick, endTour, nextWay: () => {}, tick }); wear(); } catch (e) { console.error(e); city = null; $('list').showModal(); }
-const game = city && makeGame({ S, $, el, icon, city, calm, setT, build, pick, hideCard, tour, leaveStop, stopCity: () => { stop(); endTour(); pickLine(null); S.sel = null; hideCard(); } });
+await say('Paving the streets…');
+try { city = makeCity({ S, $, calm, sum, clamp, byId, setT, stop, pick, endTour, nextWay: () => {}, tick }); await say('Giving every project an address…'); wear(); } catch (e) { console.error(e); city = null; $('list').showModal(); }
+const game = city && makeGame({ S, $, share, el, icon, city, calm, setT, build, pick, hideCard, tour, leaveStop, stopCity: () => { stop(); endTour(); pickLine(null); S.sel = null; hideCard(); } });
 if (!game) document.body.dataset.mode = S.mode = 'city';
-say('Turning on the lights').then(reveal);
+say('Turning on the lights…').then(reveal);
 /* toy bricks: the same city, month, hour and view, built again in the other look */
 let changing = false;
 for (const b of bricks) b.onclick = () => {
-  if (!city || changing) return; changing = true; toy = !toy; dress(); document.body.classList.add('changing'); say(toy ? 'Swapping in the toy bricks' : 'Putting the glass back');
+  if (!city || changing) return; changing = true; toy = !toy; dress(); document.body.classList.add('changing'); say(toy ? 'Swapping in the toy bricks…' : 'Putting the glass back…');
   setTimeout(async () => { wear(); game.relook(); city.line(S.line); await reveal(); if (S.mode === 'city') city.again(); document.body.classList.remove('changing'); changing = false; }, calm ? 60 : 480); // once the preloader has faded in
 };
 if (!city) for (const b of bricks) b.hidden = true;

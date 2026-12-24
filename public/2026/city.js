@@ -309,7 +309,7 @@ export function makeCity({ S, $, calm, sum, clamp, byId, setT, stop, pick, endTo
 
   /* camera */
   let W = 1, Hh = 1, move = null, homeFit = null;
-  const phone = () => W <= 700, inset = () => (S.game ? { t: phone() ? 90 : 40, b: phone() && !$('card').hidden ? $('card').offsetHeight + 130 : 130, l: 0, r: phone() || $('card').hidden ? 0 : 396 } : S.run ? (phone() ? { t: 150, b: $('card').offsetHeight + 16, l: 0, r: 0 } : { t: 120, b: 110, l: 24, r: 396 }) : phone() ? { t: 240, b: $('card').hidden ? $('dock').offsetHeight + 10 : Hh * 0.5, l: 0, r: 0 } : { t: W < 1000 ? 190 : 130, b: $('dock').offsetHeight + 8, l: 24, r: $('card').hidden ? 24 : 396 });
+  const phone = () => W <= 700, inset = () => (S.game ? { t: phone() ? 90 : 40, b: phone() && !$('card').hidden ? $('card').offsetHeight + 130 : 130, l: 0, r: phone() || $('card').hidden ? 0 : 396 } : phone() && $('card').className === 'end' ? { t: 74, b: $('card').offsetHeight + 12, l: 0, r: 0 } : S.run ? (phone() ? { t: 150, b: $('card').offsetHeight + 16, l: 0, r: 0 } : { t: 120, b: 110, l: 24, r: 396 }) : phone() ? { t: 240, b: $('card').hidden ? $('dock').offsetHeight + 10 : Hh * 0.5, l: 0, r: 0 } : { t: W < 1000 ? 190 : 130, b: $('dock').offsetHeight + 8, l: 24, r: $('card').hidden ? 24 : 396 });
   let slide = null; // how far the picture sits off centre to clear the card; it glides when the layout changes
   function shift(now) { const i = inset(), to = [(i.r - i.l) / 2, (i.b - i.t) / 2]; if (!slide || now || calm) slide = { x: to[0], y: to[1] }; slide.to = to; offset(); }
   function offset() { cam.setViewOffset(W, Hh, Math.round(slide.x), Math.round(slide.y), W, Hh); }
@@ -394,7 +394,7 @@ export function makeCity({ S, $, calm, sum, clamp, byId, setT, stop, pick, endTo
     if (!world) return; const gap = now - last, dt = Math.min(0.05, gap / 1000 || 0); last = now; if (!calm) clock += dt; frame++;
     /* a slow device gets fewer pixels, not fewer frames */
     if (gap < 400) { slow = slow * 0.95 + gap * 0.05; if (frame % 60 === 0 && slow > 34 && ratio > floor) { ratio = Math.max(floor, ratio * 0.85); slow = 0; size(); } }
-    if (S.playing) { setT(S.t + dt * 0.62); if (S.t >= 12) stop(); }
+    if (S.playing) { setT(S.t + dt * 0.62); if (S.t >= 12) { stop(); S.arrived?.(); } }
     tick(dt); if (regrow < 1) { regrow = Math.min(1, regrow + dt / 1.5); S.dirty = true; } if (S.dirty) { S.dirty = false; grow(); }
     const held = S.game?.frame(dt, clock); if (held) move = null; glide(dt);
     if (move) { move.a = Math.min(1, move.a + (dt * 1000) / move.ms); const e = ease(move.a); cam.position.lerpVectors(move.p0, move.pos, e); ctl.target.lerpVectors(move.t0, move.target, e); if (move.a === 1) move = null; }
