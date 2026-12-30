@@ -105,6 +105,21 @@ export const kidzovoOnboarding: EvolutionStudy = {
         phone("2026-12-sign-in", "Step 7: sign-in", "Screen titled Save Leo's setup with Google, email and Apple buttons"),
       ],
     },
+    {
+      period: "Next",
+      title: "The same questions, with a new feel",
+      paragraphs: [
+        "The restyle was finished five days later, for a release after that one. It keeps the questions and changes how they feel.",
+        "Progress looks like a video’s timeline, with a marker for each question. Interests became picture tiles. Ovo’s reply and the main button sit together at the bottom of the screen, and one Ovo moves from screen to screen, listening, celebrating and talking as the parent answers.",
+      ],
+      screens: [
+        phone("restyle-welcome", "Step 1: the promise", "Restyled welcome screen with Ovo over a video of a yellow bus"),
+        phone("restyle-child", "Step 2: the child", "Restyled form with Ovo greeting Leo at the bottom"),
+        phone("restyle-interests", "Step 3: interests", "Interests as picture tiles, with dinosaurs and space picked"),
+        phone("restyle-question", "Step 5: a real question", "Paused video of two dinosaurs with two large answer cards"),
+        phone("restyle-sign-in", "Step 7: sign-in", "Ovo on a hill above Google, email and Apple buttons"),
+      ],
+    },
   ],
   sequences: {
     heading: "Where sign-in sat",
