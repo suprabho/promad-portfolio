@@ -898,6 +898,19 @@
           },
           "url": "https://link.kidovo.com/RL7v/promad",
           "urlName": "Download Kidzovo App"
+        },
+        {
+          "name": "Onboarding",
+          "description": "Designed how parents set up Kidzovo, from one question in 2022 to a guided welcome in 2026",
+          "thumbnail": "/images/projects/kidzovo/onboarding/cover.jpg",
+          "tags": [
+            "Product Design",
+            "Onboarding",
+            "Mobile App"
+          ],
+          "details": "How the Kidzovo onboarding changed from 2022 to 2026, told with screens recreated from the original code.",
+          "url": "/projects/kidzovo-onboarding",
+          "urlName": "Read the case study"
         }
       ]
     }

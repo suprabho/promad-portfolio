@@ -11,7 +11,7 @@ import { ArrowLeft, ArrowSquareOut } from '@phosphor-icons/react/dist/ssr'
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import type { CaseStudyDetails, SimpleDetails } from '@/types/project'
-import { bespokeCaseStudies, CaseStudyPage } from '@/components/case-studies'
+import { bespokeCaseStudies, CaseStudyPage, EvolutionPage, evolutionStudies } from '@/components/case-studies'
 
 export const dynamicParams = false
 
@@ -45,6 +45,17 @@ export async function generateMetadata({
     })
   }
 
+  const evolution = evolutionStudies[slug]
+  if (evolution) {
+    return pageMetadata({
+      title: evolution.metaTitle,
+      description: evolution.intro,
+      path: `/projects/${slug}`,
+      image: evolution.cover.src,
+      imageAlt: evolution.cover.alt,
+    })
+  }
+
   const name = project.name.trim()
   const client = project.company.name
   // Several clients have a "Design System" project, so lead with the client's name
@@ -75,12 +86,13 @@ export default async function ProjectPage({
   }
 
   const study = bespokeCaseStudies[slug]
-  if (study) {
+  const evolution = evolutionStudies[slug]
+  if (study || evolution) {
     return (
       <div className="min-h-screen bg-background">
         <Header />
         <main>
-          <CaseStudyPage study={study} />
+          {study ? <CaseStudyPage study={study} /> : <EvolutionPage study={evolution} />}
         </main>
         <Footer />
       </div>
